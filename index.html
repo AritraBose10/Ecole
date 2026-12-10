@@ -183,13 +183,14 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
 .tcard:hover .tc-band{height:34px}
 .tc-in{padding:30px 32px 34px;display:flex;flex-direction:column;gap:14px;flex:1}
 .tc-logo{height:66px;width:auto;align-self:flex-start}
+.tc-logo-wide{height:auto;width:min(62%,340px)}
 .tc-k{font:700 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;margin-top:6px}
 .tcard h3{font:400 clamp(26px,2.4vw,38px)/1.12 var(--serif)}
 .tcard p{font:400 15px/1.65 var(--sans);max-width:520px}
 .tc-no{position:absolute;right:26px;top:40px;font:400 clamp(56px,6vw,96px)/1 var(--serif);letter-spacing:-.03em}
 .tc-foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
 .tc-foot span{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ink);padding:7px 9px;background:var(--white)}
-@media (max-width:820px){.tcards{grid-template-columns:1fr}.tc-in{padding:24px 20px 26px}.tc-logo{height:52px}.tc-no{right:18px;top:30px;font-size:44px}.tiu{padding:84px var(--pad) 70px}}
+@media (max-width:820px){.tcards{grid-template-columns:1fr}.tc-in{padding:24px 20px 26px}.tc-logo{height:52px}.tc-logo-wide{height:auto;width:min(68%,260px)}.tc-no{right:18px;top:30px;font-size:44px}.tiu{padding:84px var(--pad) 70px}}
 
 /* ===== programme drawer ===== */
 .pd-back{position:fixed;inset:0;z-index:70;background:rgba(25,26,33,.55);opacity:0;visibility:hidden}
@@ -387,13 +388,51 @@ body.pd-open{overflow:hidden}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;padding:9px 11px;border:1px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;transition:background .25s,transform .25s}
 .chip.on{background:var(--lime);transform:translateY(-4px)}
-.qwrap{position:relative;flex:1;margin:24px 0;display:grid;align-items:center;touch-action:pan-y}
+.testi-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,21vw,300px);gap:clamp(24px,4vw,64px);align-items:center;margin:24px 0}
+.qwrap{position:relative;min-width:0;display:grid;align-items:center;touch-action:pan-y}
+.qmore{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--ink);border:1px solid var(--ink);font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;padding:0 0 0 14px;height:40px;cursor:pointer;transition:background .25s}
+.qmore i{width:38px;height:38px;display:grid;place-items:center;background:var(--ink);transition:background .25s}
+.qmore i svg{width:16px;stroke:var(--white);transition:stroke .25s}
+.qmore:hover,.qmore:focus-visible{background:var(--lime)}
+.qmore:hover i,.qmore:focus-visible i{background:var(--white)}.qmore:hover i svg,.qmore:focus-visible i svg{stroke:var(--ink)}
+
+/* video reel beside the quotes */
+.vreel{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vr-top .tag{font-size:11px;padding:7px 9px}
+.vr-top b{font:700 11px var(--sans);letter-spacing:.06em}
+.vr-frame{position:relative;aspect-ratio:9/16;border:1px solid var(--ink);background:var(--ink);overflow:hidden}
+.vr-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vr-play{position:absolute;inset:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-start;padding:12px}
+.vr-play span{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--ink);padding:0 12px 0 0;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.vr-play span i{width:40px;height:40px;background:var(--lime);border-right:1px solid var(--ink);display:grid;place-items:center;transition:background .25s}
+.vr-play span i::before{content:"";border-left:12px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.vr-play:hover span i,.vr-play:focus-visible span i{background:var(--yellow)}
+.vr-play:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+.vr-frame.playing .vr-play{display:none}
+.vr-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.vr-nums button{height:34px;border:1px solid var(--ink);background:var(--white);color:var(--ink);font:700 11px var(--sans);cursor:pointer;transition:background .25s,transform .25s}
+.vr-nums button.on{background:var(--lime);transform:translateY(-3px)}
+.vr-nums button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* full story dialog */
+.story-back{position:fixed;inset:0;z-index:70;background:rgba(25,26,33,.55);opacity:0;visibility:hidden}
+.story{position:fixed;z-index:71;left:50%;top:50%;width:min(680px,calc(100% - 32px));max-height:calc(100% - 48px);display:flex;flex-direction:column;background:var(--white);border:1px solid var(--ink);opacity:0;visibility:hidden}
+.story-band{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--ink);background-color:var(--coral)}
+.story-body{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,4vw,40px)}
+.story-body .qmark{width:56px;height:56px;font-size:92px}
+.story-body h3{font:400 clamp(28px,3.4vw,44px)/1.1 var(--serif);margin-top:18px}
+.story-body .role{display:inline-block;margin-top:10px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;background:var(--lime);border:1px solid var(--ink);padding:6px 8px}
+.story-body p{font:400 clamp(16px,1.3vw,18px)/1.7 var(--sans);margin-top:16px}
+.story-body p:first-of-type{font:400 clamp(20px,1.9vw,26px)/1.45 var(--serif);margin-top:22px}
+body.story-open{overflow:hidden}
 .q{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px}
 .qmark{width:74px;height:74px;background:var(--lime);border:1px solid var(--ink);display:flex;align-items:flex-start;justify-content:center;font:400 120px/1 var(--serif);padding-top:8px;overflow:hidden}
-.qt{font:400 clamp(28px,3.7vw,64px)/1.16 var(--serif);max-width:1180px;color:var(--white)}
+.qt{font:400 clamp(26px,3.2vw,54px)/1.16 var(--serif);max-width:1000px;color:var(--white)}
 .who{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .who span{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.06em}
 .qbar{height:4px;background:var(--white)}
+@media (max-width:900px){.testi-body{grid-template-columns:1fr;gap:36px}.vreel{width:min(100%,320px)}}
 .qbar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
 
 /* ===== 9 FRANCE ===== */
@@ -556,6 +595,8 @@ body.pd-open{overflow:hidden}
   /* testimonials: chips scroll sideways in one line */
   .testi{padding:76px var(--pad) 28px}
   .testi-top{flex-direction:column;align-items:flex-start;gap:12px}
+  .testi-body{grid-template-columns:1fr;gap:32px}
+  .vreel{width:min(100%,240px)}
   .chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-top:4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none}
@@ -659,9 +700,9 @@ body.pd-open{overflow:hidden}
 
 <!-- ================= ABOUT TIG & TIU ================= -->
 <section class="sec tiu" id="about-tiu" data-wipe="#F06D77">
-  <span class="tag">About TIG &amp; TIU</span>
-  <h2 class="h2">Techno India Group.<br><span class="hl">Techno India University.<i class="mark"></i></span></h2>
-  <p class="lead">École Intuit Lab Kolkata runs in partnership with Techno India University, bringing a French school of design together with the legacy of Eastern India’s largest education group and the academic depth of a research-driven university.</p>
+  <span class="tag">About TIG &amp; School of the Future</span>
+  <h2 class="h2">Techno India Group.<br><span class="hl">School of the Future.<i class="mark"></i></span></h2>
+  <p class="lead">École Intuit Lab Kolkata brings a French school of design together with the legacy of Eastern India’s largest education group and School of the Future, its Kolkata institution affiliated to Techno India University, West Bengal.</p>
   <div class="tcards">
     <article class="tcard" data-cur="TIG">
       <div class="tc-band hatch" style="background-color:var(--coral)"></div>
@@ -674,14 +715,14 @@ body.pd-open{overflow:hidden}
       </div>
       <span class="tc-no" aria-hidden="true">01</span>
     </article>
-    <article class="tcard" data-cur="TIU">
+    <article class="tcard" data-cur="SOTF">
       <div class="tc-band hatch" style="background-color:var(--yellow)"></div>
       <div class="tc-in">
-        <img class="tc-logo" src="assets/img/logo-black.png" alt="Techno India University, West Bengal logo" width="217" height="64" loading="lazy">
-        <span class="tc-k">TIU</span>
-        <h3>Techno India University, West Bengal</h3>
-        <p>A university built on innovation, research and industry-ready learning, at Salt Lake Sector V, the heart of Kolkata’s IT hub.</p>
-        <div class="tc-foot"><span>Salt Lake Sector V</span><span>Kolkata</span></div>
+        <img class="tc-logo tc-logo-wide" src="assets/img/school-of-the-future.png" alt="School of the Future, Techno India Group and Techno India University, West Bengal logo" width="509" height="89" loading="lazy">
+        <span class="tc-k">SOTF</span>
+        <h3>School of the Future</h3>
+        <p>An affiliated institution of Techno India University, West Bengal, in the heart of Kolkata. It offers a dynamic, enriching learning environment that equips students with the knowledge, skills and critical thinking to thrive in an ever-evolving world.</p>
+        <div class="tc-foot"><span>Affiliated to TIU</span><span>Kolkata</span></div>
       </div>
       <span class="tc-no" aria-hidden="true">02</span>
     </article>
@@ -810,7 +851,17 @@ body.pd-open{overflow:hidden}
 <!-- ================= 8 TESTIMONIALS ================= -->
 <section class="testi" id="testi">
   <div class="testi-top"><span class="tag">Student Testimonials</span><div class="ctrls"><div class="chips" id="chips"></div><button class="arrbtn prev" id="qprev" aria-label="Previous quote"></button><button class="arrbtn" id="qnext" aria-label="Next quote"></button></div></div>
-  <div class="qwrap" id="qwrap"></div>
+  <div class="testi-body">
+    <div class="qwrap" id="qwrap"></div>
+    <aside class="vreel" aria-label="Student videos">
+      <div class="vr-top"><span class="tag">Student Stories</span><b id="vrn">01 / 05</b></div>
+      <div class="vr-frame" id="vrFrame">
+        <video id="vr" playsinline preload="none" poster="assets/video/testimonial-1.jpg"><source src="assets/video/testimonial-1.mp4" type="video/mp4"></video>
+        <button class="vr-play" id="vrPlay" type="button" data-cur="PLAY"><span><i></i>Watch story</span></button>
+      </div>
+      <div class="vr-nums" id="vrNums"><button type="button" data-v="1" aria-label="Student video 1" class="on">01</button><button type="button" data-v="2" aria-label="Student video 2">02</button><button type="button" data-v="3" aria-label="Student video 3">03</button><button type="button" data-v="4" aria-label="Student video 4">04</button><button type="button" data-v="5" aria-label="Student video 5">05</button></div>
+    </aside>
+  </div>
   <div class="qbar"><i id="qbar"></i></div>
 </section>
 
@@ -880,6 +931,11 @@ body.pd-open{overflow:hidden}
 </footer>
 </main>
 
+<div class="story-back" id="storyBack"></div>
+<div class="story" id="story" role="dialog" aria-modal="true" aria-labelledby="storyT" aria-hidden="true">
+  <div class="story-band hatch"><span class="tag">Student Story</span><button class="pd-x" id="storyX" type="button" aria-label="Close story" data-cur="CLOSE"></button></div>
+  <div class="story-body" id="storyBody"></div>
+</div>
 <div class="pd-back" id="pdBack"></div>
 <aside class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdT" aria-hidden="true">
   <div class="pd-band hatch" id="pdBand"><span class="tag" id="pdTag">Programme</span><button class="pd-x" id="pdX" type="button" aria-label="Close programme details" data-cur="CLOSE"></button></div>
@@ -1380,8 +1436,8 @@ const TQ=[
  ['Aamir Rangwala','intuit.lab 2017','EIL has totally prepared me for the crazy world of design and advertising.'],
 ];
 $('#chips').innerHTML=TQ.map((q,i)=>`<button class="chip${i?'':' on'}" data-cur="READ">${q[0]}</button>`).join('');
-$('#qwrap').innerHTML=TQ.map(q=>`<div class="q"><div class="qmark">“</div><blockquote class="qt">${q[2].split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ')}</blockquote>
-  <div class="who"><span class="tag">${q[0]}</span><span>${q[1]}</span></div></div>`).join('');
+$('#qwrap').innerHTML=TQ.map((q,i)=>`<div class="q"><div class="qmark">“</div><blockquote class="qt">${q[2].split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ')}</blockquote>
+  <div class="who"><span class="tag">${q[0]}</span><span>${q[1]}</span><button class="qmore" type="button" data-q="${i}" data-cur="READ">Read full story<i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></button></div></div>`).join('');
 const qs=$$('.q'),chips=$$('.chip');let qi=-1;
 function showQ(k){k=(k+TQ.length)%TQ.length;if(k===qi)return;const prev=qs[qi];qi=k;
   chips.forEach((c,i)=>{c.classList.toggle('on',i===k);c.setAttribute('aria-pressed',i===k)});
@@ -1398,6 +1454,35 @@ gsap.set(qs,{autoAlpha:0});
 chips.forEach((c,i)=>c.addEventListener('click',()=>showQ(i)));
 $('#qnext').addEventListener('click',()=>showQ(qi+1));$('#qprev').addEventListener('click',()=>showQ(qi-1));
 swipe($('#qwrap'),()=>showQ(qi-1),()=>showQ(qi+1));
+
+/* full story: the complete brochure testimonial in a dialog */
+const TFULL={"Miloni Shah": ["Ecole made me aware of potentials I was previously unaware of. It taught me that the sky is the limit and that nothing can hold me back.", "A successful and thorough curriculum establishes measurable goals and monitors student growth throughout the academic year. I am eternally thankful to the faculty for always being there for us and rising to the occasion when necessary. I couldn’t forget thanking the support staff, who are always upbeat, polite and willing to assist."], "Tej Parwani": ["Since I was a child I’ve always enjoyed illustrating my visions but I never knew this could become a career for me. Intuit Lab opened that door.", "The mentorship I’m receiving here has shown me multiple outlets like packaging, branding, graphics etc. I could use my illustration skills in, and create not only designs but an identity for myself. I’ve learnt that design is not only about aesthetics, it’s about creating a change in the world."], "Nemi Gandhi": ["Pursuing a career in the field of gaming felt difficult before I learned about Ecole. It has given me incredible insight into the gaming industry and its technical skills.", "Apart from that, Ecole has provided me with several leadership opportunities which have made my college experience extremely fulfilling and rich, and helped me grow as a person, both professionally and personally."], "Riana Shah": ["Visual communication has always been a passion of mine and École Intuit Lab has been just the place to help me grow and strengthen my skills in this field.", "The opportunities that this college provides, like workshops and client briefs, put to use an array of different skills that challenge us to learn more. At my time at École, I have found so many mentors that take a personal interest in my growth and help refine my skills and guide me through life in the industry.", "The college selects a great group of students that foster deep friendships. École is not only a place filled with fervour and excitement in the field of design but has now grown to become a tightly knit family."], "Ahmed Khan": ["A small advice from me to the students.", "As a student, there is no option of getting burnt out… that is in your head. It’s called procrastination. Be the different one, and make your art stand out. All the art students want to create the best artwork but want an easy way out. There is none.", "There is one thing, and to be transparent about drawing: the more you do it, the better you’ll get. It is only about hard work. Practically, as a student, I used to draw 16 hours a day, every day in my college life. That’s the only way to achieve more, to be a successful designer."], "Aamir Rangwala": ["Hey there! My name is Aamir Rangwala and I’m currently studying for my Master’s in Interdisciplinary Design at Emily Carr University in Vancouver.", "Let me tell you, EIL has totally prepared me for the crazy world of design and advertising. One thing I really appreciate about the program is that it keeps us up-to-date on everything happening in our field and helps us be flexible and open to change.", "A big shoutout to the faculty, who are super involved in the design community both in India and around the world."]};
+{const st=$('#story'),back=$('#storyBack'),body=$('#storyBody');let last=null,isOpen=false;
+ const tl=gsap.timeline({paused:true}).set([st,back],{visibility:'visible'})
+   .to(back,{opacity:1,duration:reduce?0:.3})
+   .to(st,{opacity:1,yPercent:-50,duration:reduce?0:.45,ease:'expo.out'},'<');
+ gsap.set(st,{xPercent:-50,yPercent:-46});
+ function open(i,from){const q=TQ[i],paras=TFULL[q[0].replace(/&amp;/g,'&')]||[q[2]];last=from;
+   body.innerHTML=`<div class="qmark">“</div><h3 id="storyT">${q[0]}</h3><span class="role">${q[1]}</span>`;
+   paras.forEach(t=>{const p=document.createElement('p');p.textContent=t;body.append(p)});body.scrollTop=0;
+   isOpen=true;document.body.classList.add('story-open');st.setAttribute('aria-hidden','false');tl.timeScale(1).play();setTimeout(()=>$('#storyX').focus({preventScroll:true}),reduce?0:250)}
+ function close(){if(!isOpen)return;isOpen=false;document.body.classList.remove('story-open');st.setAttribute('aria-hidden','true');tl.timeScale(1.6).reverse();if(last)last.focus({preventScroll:true})}
+ $('#qwrap').addEventListener('click',e=>{const b=e.target.closest('.qmore');if(b)open(+b.dataset.q,b)});
+ $('#storyX').addEventListener('click',close);back.addEventListener('click',close);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close()});}
+
+/* student video reel: poster + play; numbers switch clips; pauses off-screen */
+{const v=$('#vr'),frame=$('#vrFrame'),nums=$$('#vrNums button');let cur=1;
+ function load(i,play){cur=i;nums.forEach(b=>b.classList.toggle('on',+b.dataset.v===i));$('#vrn').textContent=`0${i} / 05`;
+   v.pause();frame.classList.remove('playing');v.removeAttribute('controls');
+   v.poster=`assets/video/testimonial-${i}.jpg`;v.querySelector('source').src=`assets/video/testimonial-${i}.mp4`;v.load();
+   if(!reduce)gsap.fromTo(frame,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.6,ease:'expo.inOut'});
+   if(play)start()}
+ function start(){frame.classList.add('playing');v.setAttribute('controls','');v.play().catch(()=>{frame.classList.remove('playing')})}
+ $('#vrPlay').addEventListener('click',start);
+ nums.forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.v!==cur)load(+b.dataset.v,false)}));
+ v.addEventListener('ended',()=>load(cur%5+1,false));
+ new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!v.paused)v.pause()}),{threshold:0}).observe(frame);}
 if(reduce)showQ(0);else inView('#testi',()=>{if(qi<0)showQ(0)});
 
 /* =========================================================
