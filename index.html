@@ -49,24 +49,95 @@ img{display:block;max-width:100%}
 /* ===== NAV ===== */
 .nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);background:var(--white);border-bottom:1px solid var(--ink)}
 .logo{display:flex;align-items:center;gap:12px}
+.logo-img{height:44px;width:auto}
+.foot-logo{height:52px}
 .logo-blocks{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .logo-blocks span{background:var(--ink);color:var(--white);font-weight:700;line-height:1;text-transform:lowercase}
 .logo-blocks .l1{font-size:11px;padding:3px 6px}
 .logo-blocks .l2{font-size:17px;padding:5px 8px}
 .logo-tag{font:700 10px/1.25 var(--sans);text-transform:uppercase;letter-spacing:.06em;max-width:170px}
-.nav-links{display:flex;gap:28px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em}
-.nav-links a{position:relative}
-.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.nav-links a:hover::after{transform:scaleX(1)}
+.burger{position:relative;width:52px;height:52px;flex:none;background:var(--ink);border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;transition:background .3s}
+.burger i{display:block;width:24px;height:2px;background:var(--white);transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .2s,background .3s}
+.burger i:nth-child(2){width:16px;align-self:center;transform:translateX(-4px)}
+.burger:hover,.burger:focus-visible{background:var(--lime)}
+.burger:hover i,.burger:focus-visible i{background:var(--ink)}
+.burger:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.menu-open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-open .burger i:nth-child(2){opacity:0}
+.menu-open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* full-screen menu that drops below the nav bar */
+.menu{position:fixed;left:0;right:0;bottom:0;top:var(--navh,81px);z-index:59;background:var(--white);display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);visibility:hidden;clip-path:inset(0 0 100% 0)}
+.menu-links{list-style:none;padding:clamp(24px,5vh,56px) var(--pad);display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.menu-links li{border-bottom:1px solid var(--ink);overflow:hidden}
+.menu-links li:first-child{border-top:1px solid var(--ink)}
+.menu-links a{display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:clamp(10px,1.6vh,18px) 0;font:400 clamp(34px,5.4vw,78px)/1.05 var(--serif);letter-spacing:-.01em;position:relative}
+.menu-links a .n{font:700 12px var(--sans);letter-spacing:.08em;width:28px;flex:none}
+.menu-links a .sq{width:clamp(14px,1.4vw,20px);height:clamp(14px,1.4vw,20px);border:1px solid var(--ink);flex:none;margin-left:auto;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.menu-links a .t{position:relative;z-index:0}
+.menu-links a .t::after{content:"";position:absolute;left:-.05em;right:-.05em;bottom:.1em;height:.34em;background:var(--hl);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.menu-links a:hover .t::after,.menu-links a:focus-visible .t::after{transform:scaleX(1)}
+.menu-links a:hover .sq,.menu-links a:focus-visible .sq{transform:rotate(45deg) scale(1.3)}
+.menu-links a:focus-visible{outline:none}
+.menu-side{border-left:1px solid var(--ink);background-color:var(--lime);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(24px,4vh,48px) clamp(20px,3vw,40px)}
+.menu-side .box{background:var(--white);border:1px solid var(--ink);padding:18px 20px;font:400 14px/1.6 var(--sans)}
+.menu-side .box b{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.menu-side .btn{text-align:center;padding:18px 20px}
+.menu-side .btn:hover{background:var(--white);color:var(--ink)}
+body.menu-open{overflow:hidden}
+@media (max-width:820px){.menu{grid-template-columns:1fr;grid-template-rows:1fr auto}.menu-side{border-left:0;border-top:1px solid var(--ink);padding:18px var(--pad)}.menu-side .box{display:none}}
 .progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:left}
-@media (max-width:980px){.nav-links,.logo-tag{display:none}}
+@media (max-width:980px){.logo-tag{display:none}}
 
 /* ===== 1 HERO ===== */
-.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
-.hero-copy{position:absolute;left:var(--pad);top:clamp(110px,16vh,170px);z-index:3;pointer-events:none}
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center}
+.hero-grid{position:relative;z-index:3;width:100%;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);gap:clamp(28px,4vw,72px);align-items:center;padding:clamp(96px,12vh,130px) var(--pad) 84px}
+.hero-copy{position:relative;z-index:3;pointer-events:none;min-width:0}
+@media (max-width:1060px){.hero-grid{grid-template-columns:1fr;padding-bottom:96px}.enq{max-width:560px}}
+
+/* ===== HERO ENQUIRY FORM ===== */
+.enq{position:relative;z-index:3;background:var(--white);border:1px solid var(--ink);pointer-events:auto;width:100%}
+.enq-band{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background-color:var(--lime);border-bottom:1px solid var(--ink)}
+.enq-band .tag{font-size:11px;padding:7px 9px}
+.enq-dots{display:flex;gap:4px}.enq-dots i{width:11px;height:11px;border:1px solid var(--ink)}
+.enq-body{padding:20px 22px 22px}
+.enq h3{font:400 clamp(26px,2.2vw,34px)/1.1 var(--serif)}
+.enq-sub{font:400 13px/1.5 var(--sans);margin-top:8px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrp{margin-top:13px;min-width:0}
+.fgrp label{display:block;font:700 10.5px var(--sans);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.fin{display:block;width:100%;height:46px;border:1px solid var(--ink);background:var(--white);font:400 15px var(--sans);color:var(--ink);padding:0 12px;border-radius:0;appearance:none;-webkit-appearance:none;outline:none}
+.fin::placeholder{color:var(--ink);opacity:.45}
+.fin:focus{outline:3px solid var(--lime);outline-offset:0}
+select.fin{padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191A21' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+.ftel{display:flex}.ftel b{flex:none;height:46px;display:flex;align-items:center;padding:0 11px;background:var(--ink);color:var(--white);font:700 13px var(--sans)}
+.ftel .fin{min-width:0}
+.ferr{display:none;margin-top:6px;font:700 10.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.05em;background:var(--coral);color:var(--ink);padding:4px 6px;width:max-content;max-width:100%}
+.bad .ferr{display:block}
+.bad .fin{border-width:2px;border-color:var(--coral)}
+.fchk{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:15px;font:400 12px/1.45 var(--sans);cursor:pointer}
+.fchk span{flex:1;min-width:0}
+.fchk .ferr{flex-basis:100%;margin-top:0}
+.fchk input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;border:1px solid var(--ink);background:var(--white);margin:0;cursor:pointer;display:grid;place-items:center;border-radius:0}
+.fchk input:focus-visible{outline:3px solid var(--lime)}
+.fchk input:checked{background:var(--lime)}
+.fchk input:checked::after{content:"";width:10px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-1px) rotate(-45deg)}
+.bad.fchk input{border:2px solid var(--coral)}
+.fsub{margin-top:16px;width:100%;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 6px 0 18px;background:var(--ink);color:var(--white);border:0;font:700 14px var(--sans);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;position:relative;overflow:hidden;transition:color .35s}
+.fsub::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.fsub span,.fsub i{position:relative}
+.fsub i{width:44px;height:44px;background:var(--lime);display:grid;place-items:center;transition:background .35s}
+.fsub i svg{width:20px;stroke:var(--ink);transition:stroke .35s}
+.fsub:hover,.fsub:focus-visible{color:var(--ink)}
+.fsub:hover::before,.fsub:focus-visible::before{transform:scaleY(1)}
+.fsub:hover i,.fsub:focus-visible i{background:var(--ink)}.fsub:hover i svg,.fsub:focus-visible i svg{stroke:var(--lime)}
+.fsub[disabled]{cursor:progress}
+.fstatus{margin-top:10px;font:400 12px/1.45 var(--sans)}
+.fstatus:empty{display:none}
+.fnote{margin-top:10px;font:400 11px/1.4 var(--sans)}
 .hero-kicker{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
-h1{font:400 clamp(56px,10.5vw,176px)/.92 var(--serif);letter-spacing:-.02em;pointer-events:auto}
-h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+h1{font:400 clamp(50px,7.6vw,152px)/.92 var(--serif);letter-spacing:-.02em;pointer-events:auto}
+h1 .line{display:block;overflow:hidden;padding-bottom:.3em;margin-bottom:-.24em}
 h1 .w{display:inline-block;position:relative}
 h1 .ch{display:inline-block;will-change:transform}
 h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-index:-1;transform-origin:left center}
@@ -100,6 +171,85 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
 .reveal .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reveal .shutter{position:absolute;inset:0;background:var(--sky);transform-origin:top}
 @media (max-width:900px){.reveal{grid-template-columns:28px 1fr}.reveal .photo{display:none}}
+
+.tiu{padding:110px var(--pad) 100px}
+.tiu h2{position:relative;z-index:0;margin-top:20px}
+.tiu .hl{position:relative;display:inline-block}
+.tiu .hl .mark{position:absolute;left:-.05em;right:-.05em;bottom:.1em;height:.36em;background:var(--lime);z-index:-1;transform-origin:left}
+.tiu .lead{margin-top:22px;max-width:760px}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px}
+.tcard{position:relative;background:var(--white);border:1px solid var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.tc-band{height:16px;border-bottom:1px solid var(--ink);transition:height .45s cubic-bezier(.7,0,.2,1)}
+.tcard:hover .tc-band{height:34px}
+.tc-in{padding:30px 32px 34px;display:flex;flex-direction:column;gap:14px;flex:1}
+.tc-logo{height:66px;width:auto;align-self:flex-start}
+.tc-k{font:700 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;margin-top:6px}
+.tcard h3{font:400 clamp(26px,2.4vw,38px)/1.12 var(--serif)}
+.tcard p{font:400 15px/1.65 var(--sans);max-width:520px}
+.tc-no{position:absolute;right:26px;top:40px;font:400 clamp(56px,6vw,96px)/1 var(--serif);letter-spacing:-.03em}
+.tc-foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.tc-foot span{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ink);padding:7px 9px;background:var(--white)}
+@media (max-width:820px){.tcards{grid-template-columns:1fr}.tc-in{padding:24px 20px 26px}.tc-logo{height:52px}.tc-no{right:18px;top:30px;font-size:44px}.tiu{padding:84px var(--pad) 70px}}
+
+/* ===== programme drawer ===== */
+.pd-back{position:fixed;inset:0;z-index:70;background:rgba(25,26,33,.55);opacity:0;visibility:hidden}
+.pd{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(760px,100%);background:var(--white);border-left:1px solid var(--ink);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden}
+.pd-band{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,32px);border-bottom:1px solid var(--ink)}
+.pd-x{width:48px;height:48px;flex:none;background:var(--ink);border:0;cursor:pointer;position:relative;transition:background .3s}
+.pd-x::before,.pd-x::after{content:"";position:absolute;left:12px;right:12px;top:23px;height:2px;background:var(--white);transform:rotate(45deg);transition:background .3s}
+.pd-x::after{transform:rotate(-45deg)}
+.pd-x:hover,.pd-x:focus-visible{background:var(--white);outline:2px solid var(--ink)}
+.pd-x:hover::before,.pd-x:hover::after,.pd-x:focus-visible::before,.pd-x:focus-visible::after{background:var(--ink)}
+.pd-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,4vw,44px) clamp(16px,3vw,40px) 40px}
+.pd h3{font:400 clamp(32px,4vw,56px)/1.06 var(--serif);margin-top:16px}
+.pd .hook{font:400 clamp(18px,1.6vw,22px)/1.45 var(--serif);margin-top:20px;padding-left:16px;border-left:4px solid var(--pc,var(--lime))}
+.pd-body > p{font:400 15px/1.7 var(--sans);margin-top:16px;max-width:620px}
+.pd h4{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.08em;margin:38px 0 14px;display:flex;align-items:center;gap:10px}
+.pd h4::after{content:"";flex:1;height:1px;background:var(--ink)}
+.plab{border:1px solid var(--ink);margin-top:-1px;display:grid;grid-template-columns:minmax(150px,.8fr) 1.6fr}
+.plab-h{padding:16px 16px 18px;border-right:1px solid var(--ink);display:flex;flex-direction:column;gap:6px}
+.plab-h small{font:700 10.5px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.plab-h b{font:700 15px/1.25 var(--sans);text-transform:uppercase;letter-spacing:.02em}
+.plab-h ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:4px;font:400 12px/1.4 var(--sans)}
+.plab-h li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--ink);margin-right:7px;vertical-align:2px}
+.plab-m{padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.plab-m span{font:400 12px/1 var(--sans);border:1px solid var(--ink);padding:6px 7px;background:var(--white)}
+.pd-x2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pd-ex{border:1px solid var(--ink);padding:18px}
+.pd-ex .tag{font-size:10.5px;padding:6px 8px}
+.pd-ex b{display:block;font:400 24px/1.15 var(--serif);margin:12px 0 8px}
+.pd-ex p{font:400 13px/1.6 var(--sans)}
+.pd-note{border:1px solid var(--ink);padding:18px;font:400 14px/1.6 var(--sans);background-color:var(--yellow)}
+.pd-cta{margin-top:34px;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 6px 0 18px;height:58px;background:var(--ink);color:var(--white);border:0;cursor:pointer;font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.08em;transition:background .3s,color .3s}
+.pd-cta i{width:46px;height:46px;background:var(--lime);display:grid;place-items:center}
+.pd-cta i svg{width:20px;stroke:var(--ink)}
+.pd-cta:hover,.pd-cta:focus-visible{background:var(--lime);color:var(--ink)}
+.pd-cta:hover i,.pd-cta:focus-visible i{background:var(--ink)}.pd-cta:hover i svg,.pd-cta:focus-visible i svg{stroke:var(--lime)}
+body.pd-open{overflow:hidden}
+@media (max-width:640px){.plab{grid-template-columns:1fr}.plab-h{border-right:0;border-bottom:1px solid var(--ink)}.pd-x2{grid-template-columns:1fr}}
+
+/* awarded strip under the intro */
+.awarded{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border:1px solid var(--ink);background:var(--white)}
+.aw-l{padding:28px clamp(20px,3vw,36px);border-right:1px solid var(--ink);background-color:var(--lime);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.aw-l b{font:400 clamp(26px,2.6vw,40px)/1.12 var(--serif)}
+.aw-r{padding:28px clamp(20px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:center}
+.aw-r p{font:400 15px/1.65 var(--sans)}
+@media (max-width:900px){.awarded{grid-template-columns:1fr}.aw-l{border-right:0;border-bottom:1px solid var(--ink)}.aw-r{grid-template-columns:1fr;gap:14px}}
+
+/* France: extra detail from the brochure */
+.fr-open{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fr-acc{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ink);padding:8px 10px;background:var(--white)}
+.fr-who{margin-top:26px;border:1px solid var(--ink);background:var(--white);padding:20px 22px}
+.fr-who b{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.fr-who ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:8px;font:400 15px/1.5 var(--sans)}
+.fr-who li{display:flex;gap:10px}.fr-who li::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;background:var(--coral);border:1px solid var(--ink)}
+.fr-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fr-feats div{border:1px solid var(--ink);padding:14px 14px 16px;font:700 13px/1.35 var(--sans)}
+.fr-years{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.fr-years div{padding:16px 18px;font:400 14px/1.55 var(--sans);background:var(--white)}
+.fr-years div + div{border-left:1px solid var(--ink)}
+.fr-years b{display:block;font:400 26px/1 var(--serif);margin-bottom:8px}
+@media (max-width:640px){.fr-feats{grid-template-columns:1fr}.fr-years{grid-template-columns:1fr}.fr-years div + div{border-left:0;border-top:1px solid var(--ink)}}
 
 /* ===== 2 CITIES ===== */
 .cities{padding:120px var(--pad) 100px}
@@ -158,7 +308,7 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
 .card p{font:400 15px/1.6 var(--sans);max-width:440px;margin-top:16px}
 .card .corner{position:absolute;right:0;bottom:0;width:44%;height:52%;border-left:1px solid var(--ink);border-top:1px solid var(--ink);display:flex;align-items:center;justify-content:center}
 .card .corner svg{width:62%;height:auto;overflow:visible}
-.card .more{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--ink);align-self:flex-start;padding-bottom:4px}
+.card .more{background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;color:var(--ink);font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--ink);align-self:flex-start;padding-bottom:4px}
 @media (max-width:900px){.progs{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;padding-top:90px;height:100vh;min-height:600px}.deck{height:auto}}
 
 /* ===== 5 CURRICULUM (horizontal, redesigned) ===== */
@@ -293,18 +443,22 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
 /* ===== 11 FOOTER ===== */
 .foot{display:grid;grid-template-columns:56px 1fr;background:var(--yellow);border-top:1px solid var(--ink)}
 .foot .in{padding:90px var(--pad) 40px;border-left:1px solid var(--ink)}
-.foot-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(32px,4vw,60px)}
 .kol svg{width:120px}
 .kol h4{font:700 20px var(--sans);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 14px}
 .kol p{font:400 15px/1.6 var(--sans)}
-.camps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .camp{border:1px solid var(--ink);background:var(--white);padding:14px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .camp svg{width:44px;height:44px}
 .camp b{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.camp .ad{font:400 12.5px/1.5 var(--sans)}
+.camp .ct{font:400 12.5px/1.5 var(--sans);word-break:break-word}
+.camp .ct a{font-weight:700}
+.camp .mb{font:700 10.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.05em;background:var(--yellow);border:1px solid var(--ink);padding:5px 7px;margin-top:auto}
 .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid var(--ink)}
 .foot-bot .site{font:700 16px var(--sans)}
 .socials{display:flex;gap:18px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em}
-@media (max-width:900px){.foot-grid{grid-template-columns:1fr}.camps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr}.camps{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 
 /* cursor = black label tag */
 #cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:12px;height:12px;background:var(--ink);transform:translate(-50%,-50%)}
@@ -312,7 +466,7 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
 @media (hover:none){#cur,#curTag{display:none}}
 
 /* ===== MOBILE (layout only — same sections, order, colours and type) ===== */
-@supports (height:100svh){.hero{height:100svh}}
+@supports (height:100svh){.hero{min-height:100svh}}
 @media (max-width:900px){
   .cities,.apart{padding:90px var(--pad) 70px}
   .place-top,.fac-head,.testi-head{grid-template-columns:1fr}
@@ -324,9 +478,20 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
 }
 @media (max-width:700px){
   .nav{padding:10px 14px}
-  .nav .btn{padding:11px 14px;font-size:11px}
+  .testi-top{min-width:0}
+  .testi-top .ctrls{width:100%;min-width:0}
+  .testi-top .chips{flex:1 1 0;min-width:0}
+  .testi-top .chip{flex:none}
+  .foot{grid-template-columns:16px minmax(0,1fr)}
+  .foot .in{min-width:0;padding:64px var(--pad) 32px}
+  .foot-bot{flex-direction:column;align-items:flex-start}
+  .foot-logo{height:auto;width:min(100%,300px)}
+  .socials{flex-wrap:wrap;gap:10px 16px}
+  .burger{width:44px;height:44px}
   .hero{min-height:560px}
-  .hero-copy{top:84px}
+  .hero-grid{padding:88px var(--pad) 84px;gap:28px}
+  .enq-body{padding:18px 16px 18px}
+  .frow{grid-template-columns:1fr;gap:0}
   .hero-kicker{margin-bottom:14px}
   .hero-kicker .tag{font-size:11px;padding:7px 9px}
   .hero-sub{margin-top:16px;font-size:11px;gap:10px}
@@ -423,18 +588,31 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
 
 <header class="nav">
   <a class="logo" href="#top" data-cur="HOME">
-    <span class="logo-blocks"><span class="l1">école</span><span class="l2">intuit.lab</span></span>
-    <span class="logo-tag">French School of Design &amp; Creative Strategy</span>
+    <img class="logo-img" src="assets/img/logo-eikolkata-dark.png" alt="École Intuit Lab Kolkata in partnership with Techno India University" width="509" height="91">
   </a>
-  <nav class="nav-links">
-    <a href="#programmes" data-cur="VIEW">Programmes</a><a href="#placements" data-cur="VIEW">Placements</a><a href="#faculty" data-cur="VIEW">Faculty</a><a href="#admissions" data-cur="VIEW">Admissions</a><a href="#contact" data-cur="VIEW">Contact</a>
-  </nav>
-  <a class="btn magnet" href="#admissions" data-cur="APPLY">Apply Now</a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-cur="MENU"><i></i><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Main">
+    <ul class="menu-links">
+      <li><a href="#about-tiu" data-cur="GO" style="--hl:var(--coral)"><span class="n">01</span><span class="t">About</span><span class="sq" style="background:var(--coral)"></span></a></li>
+      <li><a href="#programmes" data-cur="GO" style="--hl:var(--sky)"><span class="n">02</span><span class="t">Programmes</span><span class="sq" style="background:var(--sky)"></span></a></li>
+      <li><a href="#placements" data-cur="GO" style="--hl:var(--yellow)"><span class="n">03</span><span class="t">Placements</span><span class="sq" style="background:var(--yellow)"></span></a></li>
+      <li><a href="#faculty" data-cur="GO" style="--hl:var(--mint)"><span class="n">04</span><span class="t">Faculty</span><span class="sq" style="background:var(--mint)"></span></a></li>
+      <li><a href="#admissions" data-cur="GO" style="--hl:var(--lavender)"><span class="n">05</span><span class="t">Admissions</span><span class="sq" style="background:var(--lavender)"></span></a></li>
+      <li><a href="#contact" data-cur="GO" style="--hl:var(--lime)"><span class="n">06</span><span class="t">Contact</span><span class="sq" style="background:var(--lime)"></span></a></li>
+    </ul>
+  </nav>
+  <aside class="menu-side hatch">
+    <div class="box"><b>Kolkata campus</b>J1, 15, Saltlake Electronics Complex, EP Block, Kolkata 700091<br>+91 75 9604 0603<br>info.kolkata@ecinl.com</div>
+    <a class="btn" href="#hero" data-menu-enquire data-cur="ENQUIRE">Enquire Now</a>
+  </aside>
+</div>
 
 <main id="top">
 <!-- ================= 1 HERO ================= -->
 <section class="hero" id="hero">
+ <div class="hero-grid">
   <div class="hero-copy">
     <div class="hero-kicker"><span class="tag">Kolkata</span><span class="tag" style="background:var(--lime);color:var(--ink)">French School of Design</span></div>
     <h1 aria-label="The Future Of Design Is Here.">
@@ -444,7 +622,69 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
     </h1>
     <p class="hero-sub"><i></i>In partnership with Techno India University</p>
   </div>
+  <form class="enq" id="enq" novalidate aria-labelledby="enqT">
+    <div class="enq-band hatch"><span class="tag">Admissions Open</span><span class="enq-dots" aria-hidden="true"><i style="background:var(--coral)"></i><i style="background:var(--yellow)"></i><i style="background:var(--sky)"></i><i style="background:var(--mint)"></i></span></div>
+    <div class="enq-body">
+      <h3 id="enqT">Start your design journey.</h3>
+      <p class="enq-sub">Share a few details and our Kolkata admissions team will get in touch.</p>
+      <div class="fgrp"><label for="fName">Full name</label><input class="fin" id="fName" name="name" type="text" autocomplete="name" placeholder="Your full name" required><span class="ferr" role="alert"></span></div>
+      <div class="frow">
+        <div class="fgrp"><label for="fEmail">Email</label><input class="fin" id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com" required><span class="ferr" role="alert"></span></div>
+        <div class="fgrp"><label for="fPhone">Mobile</label><div class="ftel"><b>+91</b><input class="fin" id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number" required></div><span class="ferr" role="alert"></span></div>
+      </div>
+      <div class="fgrp"><label for="fProg">Programme</label><select class="fin" id="fProg" name="programme" required>
+        <option value="">Choose a programme</option>
+        <option>B.Des Visual Communication &amp; Digital Design</option>
+        <option>B.Des Digital Product Design</option>
+        <option>B.Des Game Art &amp; Design</option>
+        <option>B.Des Animation &amp; Motion Design</option>
+        <option>M.Des Advertising, Design &amp; Digital Communication</option>
+        <option>Not sure yet</option>
+      </select><span class="ferr" role="alert"></span></div>
+      <div class="fgrp"><label for="fLevel">Applying as</label><select class="fin" id="fLevel" name="level" required>
+        <option value="">Choose one</option>
+        <option>Undergraduate (Class 12 or appearing)</option>
+        <option>Postgraduate (graduate in any field)</option>
+        <option>Transfer student</option>
+      </select><span class="ferr" role="alert"></span></div>
+      <label class="fchk"><input type="checkbox" name="consent" required><span>I agree to be contacted by École Intuit Lab Kolkata about admissions.</span><span class="ferr" role="alert"></span></label>
+      <button class="fsub" type="submit" data-cur="SEND"><span>Enquire Now</span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></button>
+      <p class="fstatus" role="status"></p>
+    </div>
+  </form>
+ </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+</section>
+
+<!-- ================= ABOUT TIG & TIU ================= -->
+<section class="sec tiu" id="about-tiu" data-wipe="#F06D77">
+  <span class="tag">About TIG &amp; TIU</span>
+  <h2 class="h2">Techno India Group.<br><span class="hl">Techno India University.<i class="mark"></i></span></h2>
+  <p class="lead">École Intuit Lab Kolkata runs in partnership with Techno India University, bringing a French school of design together with the legacy of Eastern India’s largest education group and the academic depth of a research-driven university.</p>
+  <div class="tcards">
+    <article class="tcard" data-cur="TIG">
+      <div class="tc-band hatch" style="background-color:var(--coral)"></div>
+      <div class="tc-in">
+        <img class="tc-logo" src="assets/img/tig-mark.png" alt="Techno India Group logo" width="74" height="64" loading="lazy">
+        <span class="tc-k">TIG</span>
+        <h3>Techno India Group</h3>
+        <p>One of the largest educational conglomerates in Eastern India, with alumni working across leading multinationals. The first in Eastern India to launch a Digital Campus on Google Cloud.</p>
+        <div class="tc-foot"><span>Eastern India</span><span>Digital Campus</span></div>
+      </div>
+      <span class="tc-no" aria-hidden="true">01</span>
+    </article>
+    <article class="tcard" data-cur="TIU">
+      <div class="tc-band hatch" style="background-color:var(--yellow)"></div>
+      <div class="tc-in">
+        <img class="tc-logo" src="assets/img/logo-black.png" alt="Techno India University, West Bengal logo" width="217" height="64" loading="lazy">
+        <span class="tc-k">TIU</span>
+        <h3>Techno India University, West Bengal</h3>
+        <p>A university built on innovation, research and industry-ready learning, at Salt Lake Sector V, the heart of Kolkata’s IT hub.</p>
+        <div class="tc-foot"><span>Salt Lake Sector V</span><span>Kolkata</span></div>
+      </div>
+      <span class="tc-no" aria-hidden="true">02</span>
+    </article>
+  </div>
 </section>
 
 <!-- ================= INTRODUCING ================= -->
@@ -463,7 +703,7 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
       </div>
     </div>
     <div class="photo">
-      <img alt="Classroom collaboration at École Intuit Lab Kolkata" src="https://eilkolkata.com/images/future-schhol-img.png" style="object-position:0% 50%">
+      <img alt="Classroom collaboration at École Intuit Lab Kolkata" src="assets/img/future-schhol-img.png" style="object-position:0% 50%">
       <div class="shutter hatch"></div>
     </div>
 </section>
@@ -476,6 +716,13 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
   <div class="intro-text">
     <p>At École Intuit Lab, a French school of design and creative strategy, the real, commercial world converges with the beauty of design. <b>That's the power of design.</b></p>
     <p class="lead">When you enroll at Intuit Lab, what you're receiving is not just a course. It is an experience replete with hands-on learning, an international curriculum, expert faculty, and world-renowned internships.</p>
+  </div>
+  <div class="awarded">
+    <div class="aw-l hatch"><span class="tag" style="align-self:flex-start">Awarded</span><b>Diploma in Design &amp; Communication Arts</b></div>
+    <div class="aw-r">
+      <p>With a vision to build a culture, and not just an educational institute, designers and academicians set out to establish a contemporary institution that inspires budding designers worldwide.</p>
+      <p>Our programmes produce highly skilled designers and art directors attuned to the needs of business and commerce. Through a curriculum that blends theory and practice, we breed designers who are innovative, conscientious, dynamic and resilient.</p>
+    </div>
   </div>
 </section>
 
@@ -573,6 +820,13 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
       <span class="tag">Study In France</span>
       <h2 style="margin-top:22px">International Master's Program In Design &amp; Visual Communication In France</h2>
       <p class="lead" style="margin-top:18px">A 2-year Master's programme in Art Direction, Graphics, Digital, and Visual Communication Design. Taught in English.</p>
+      <div class="fr-open" style="margin-top:20px"><span class="tag" style="background:var(--lime);color:var(--ink)">Open Now</span><span class="fr-acc">Accreditation of French Government · Diploma Title</span></div>
+      <div class="fr-who"><b>If you describe yourself as an individual who:</b>
+        <ul><li>Lives and breathes design</li><li>Wishes to be mentored by the brightest minds in the industry</li><li>Seeks the challenge of honing your skills at a renowned agency</li></ul>
+        <p style="margin-top:12px;font:400 14px/1.6 var(--sans)">then this 2-year programme is an ideal way to acquire desirable skills and internationalise your résumé.</p>
+      </div>
+      <div class="fr-feats"><div style="background:var(--yellow)">2-year Master’s in France, in an international class</div><div style="background:var(--mint)">Top international professionals as faculty</div><div style="background:var(--lavender)">2nd year as a work-study programme with a paid apprenticeship</div></div>
+      <div class="fr-years"><div><b>Year 1</b>A full-time study programme.</div><div><b>Year 2</b>Alternates 1 week at our MasterLab on campus with 3 weeks in an established organisation.</div></div>
     </div>
     <div class="art"><svg id="eiffelBig" viewBox="0 0 200 300"></svg></div>
   </div>
@@ -619,12 +873,17 @@ h1 .mark{position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.42em;z-
     <div class="foot-bot">
       <span class="site">ecole-intuit-lab.co.in</span>
       <span class="socials"><a href="#" data-cur="OPEN">Facebook</a><a href="#" data-cur="OPEN">Instagram</a><a href="#" data-cur="OPEN">LinkedIn</a><a href="#" data-cur="OPEN">YouTube</a></span>
-      <span class="logo-blocks"><span class="l1">école</span><span class="l2">intuit.lab</span></span>
+      <img class="logo-img foot-logo" src="assets/img/logo-eikolkata-dark.png" alt="École Intuit Lab Kolkata in partnership with Techno India University" width="509" height="91">
     </div>
   </div>
 </footer>
 </main>
 
+<div class="pd-back" id="pdBack"></div>
+<aside class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdT" aria-hidden="true">
+  <div class="pd-band hatch" id="pdBand"><span class="tag" id="pdTag">Programme</span><button class="pd-x" id="pdX" type="button" aria-label="Close programme details" data-cur="CLOSE"></button></div>
+  <div class="pd-body" id="pdBody"></div>
+</aside>
 <div id="cur"></div>
 <div id="curTag" class="tag">VIEW</div>
 
@@ -679,7 +938,7 @@ addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY});
    INTERACTIVE HATCH FIELDS — every section uses the brochure's
    diagonal hatch, drawn as short strokes, but each section's
    strokes react to the cursor in their own way:
-   swirl (hero) · magnet · repel · trail · column · square ·
+   swirl (hero) · spin · magnet · repel · trail · column · square ·
    tilt · cross · domino · hang · paint · rain
    ========================================================= */
 const fields=[];
@@ -716,6 +975,7 @@ class Field{
       let tg=idle,L=base,h=0,ox=0,oy=0,k=.14;
       switch(m){
         case 'swirl':  if(inf){tg=Math.atan2(dy,dx)+PI/2;L+=inf*o.len*1.6;h=inf}break;
+        case 'spin':   if(inf){tg=t*2.4+d*.045;L+=inf*o.len*1.3;h=inf}k=.3;break;                                      // strokes near the cursor turn like little propellers
         case 'magnet': {const f=inside&&d<R*1.4?1-d/(R*1.4):0;if(f){tg=Math.atan2(dy,dx);L+=f*o.len*2.2;h=f}}break;          // needles point at the cursor
         case 'repel':  if(inf){ox=dx/(d||1)*inf*26;oy=dy/(d||1)*inf*26;L+=inf*o.len*.6;h=inf}break;                    // strokes are pushed aside
         case 'trail':  for(const p of this.trail){const dd=Math.hypot(c.x-p.x,c.y-p.y);if(dd<44){const f=(1-dd/44)*(1-(now-p.t)/900);if(f>h){h=f;tg=p.a;L=base+f*o.len*1.8}}}k=.25;break; // strokes comb along your path
@@ -751,15 +1011,80 @@ $$('h1 .w').forEach(w=>{const m=w.querySelector('.mark'),t=w.firstChild.textCont
 const chars=$$('h1 .ch'),marks=$$('h1 .mark');
 if(!reduce){gsap.timeline({delay:.15})
   .from('.nav',{yPercent:-100,duration:.8,ease:'expo.out'})
-  .from('.nav .logo-blocks .l1',{xPercent:-120,duration:.6,ease:'expo.out'},'<.2')
-  .from('.nav .logo-blocks .l2',{xPercent:120,duration:.6,ease:'expo.out'},'<')
+  .from('.nav .logo-img',{x:-30,opacity:0,duration:.6,ease:'expo.out'},'<.2')
   .from(chars,{yPercent:115,rotate:6,duration:1.1,ease:'expo.out',stagger:.028},'<.1')
   .from(marks,{scaleX:0,duration:.7,ease:'power4.inOut',stagger:.18},'-=.6')
   .from('.hero-kicker .tag',{yPercent:120,opacity:0,duration:.5,stagger:.08,ease:'back.out(2)'},'-=.6')
   .from('.hero-sub',{opacity:0,x:-20,duration:.6},'<')
-  .from('.ticker',{yPercent:100,duration:.7,ease:'expo.out'},'<');}
+  .from('.ticker',{yPercent:100,duration:.7,ease:'expo.out'},'<')
+  .from('.enq',{y:40,opacity:0,duration:.8,ease:'expo.out'},'<.1');}
 chars.forEach(c=>c.addEventListener('pointerenter',()=>gsap.fromTo(c,{y:0},{y:-18,duration:.25,ease:'power2.out',yoyo:true,repeat:1})));
 
+/* enquiry form: checks each field in place, then opens the thank-you page.
+   ENQUIRY_ENDPOINT: set this to the URL of your form backend (CRM, Google
+   Apps Script, Formspree…) and every enquiry is POSTed there as JSON first. */
+const ENQUIRY_ENDPOINT='';
+{const enq=$('#enq'),btn=enq.querySelector('.fsub'),status=enq.querySelector('.fstatus');
+ const rules={name:v=>v.trim().length>=2||'Please enter your full name',
+   email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Please enter a valid email',
+   phone:v=>/^[6-9]\d{9}$/.test(v)||'Enter a valid 10-digit mobile number',
+   programme:v=>!!v||'Please choose a programme',level:v=>!!v||'Please choose one',
+   consent:(v,el)=>el.checked||'Please tick this box to continue'};
+ const fields=[...enq.querySelectorAll('[name]')];
+ function check(el){const res=rules[el.name](el.value,el),g=el.closest('.fgrp,.fchk');g.classList.toggle('bad',res!==true);g.querySelector('.ferr').textContent=res===true?'':res;el.setAttribute('aria-invalid',res!==true);return res===true}
+ fields.forEach(el=>{
+   el.addEventListener('blur',()=>{if(el.value&&el.type!=='checkbox')check(el)});
+   el.addEventListener('input',()=>{if(el.name==='phone')el.value=el.value.replace(/\D/g,'').slice(0,10);if(el.closest('.bad'))check(el)});
+   el.addEventListener('change',()=>{if(el.closest('.bad'))check(el)});});
+ enq.addEventListener('submit',async e=>{e.preventDefault();status.textContent='';
+   const ok=fields.map(check).every(Boolean);
+   if(!ok){enq.querySelector('.bad [name]').focus();if(!reduce)gsap.fromTo(enq,{x:-10},{x:0,duration:.6,ease:'elastic.out(1,.3)'});return}
+   const data=Object.fromEntries(new FormData(enq));data.phone='+91'+data.phone;data.consent=true;data.source='eil-kolkata-website';data.submittedAt=new Date().toISOString();
+   btn.disabled=true;btn.querySelector('span').textContent='Sending…';
+   try{if(ENQUIRY_ENDPOINT){const r=await fetch(ENQUIRY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw new Error(r.status)}}
+   catch(err){btn.disabled=false;btn.querySelector('span').textContent='Enquire Now';status.textContent='Something went wrong. Please try again, or write to admissions@ecole-intuit-lab.com.';return}
+   try{sessionStorage.setItem('eilEnquiry',JSON.stringify({name:data.name.trim().split(/\s+/)[0],programme:data.programme}))}catch(_){}
+   location.href='thank-you.html';});}
+/* hamburger menu: drops down from the nav, links rise in one by one */
+{const burger=$('#burger'),menu=$('#menu'),nav=$('.nav');let open=false;
+ const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setH();addEventListener('resize',setH);
+ const tl=gsap.timeline({paused:true})
+   .set(menu,{visibility:'visible'})
+   .to(menu,{clipPath:'inset(0 0 0% 0)',duration:reduce?0:.7,ease:'expo.inOut'})
+   .from('.menu-links a',{yPercent:110,duration:reduce?0:.6,stagger:.06,ease:'expo.out'},'-=.25')
+   .from('.menu-side > *',{y:30,opacity:0,duration:reduce?0:.5,stagger:.08,ease:'power3.out'},'<.1');
+ function toggle(v){open=v;document.body.classList.toggle('menu-open',v);burger.setAttribute('aria-expanded',v);burger.setAttribute('aria-label',v?'Close menu':'Open menu');menu.setAttribute('aria-hidden',!v);
+   if(v){tl.timeScale(1).play();setTimeout(()=>menu.querySelector('a').focus({preventScroll:true}),reduce?0:500)}else{tl.timeScale(1.8).reverse()}}
+ burger.addEventListener('click',()=>toggle(!open));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&open){toggle(false);burger.focus()}});
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{toggle(false);
+   if(a.hasAttribute('data-menu-enquire')){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#fName').focus({preventScroll:true}),600)}}));}
+/* programme drawer: full brochure description + curriculum for each card */
+const PD={"vc": {"form": "B.Des Visual Communication & Digital Design", "intro": ["In today’s era of explosive data culture, the ability to convey messages in creative, visual and universally comprehensible ways has become a powerful tool. Visual Communication plays an important role in shaping our choices.", "Our 4-year Bachelors programme trains students to infuse words and images with life and meaning, in ways that can persuade, educate, entertain or inform. Spread across theoretical classes, studio classes, frequent real-world projects and two industry internships, it prepares students for a creative career."], "labs": [{"k": "Lab 1", "t": "Foundation", "h": ["Basic visual arts training", "Learn various artistic techniques", "Develop your creativity", "End-of-year personal project and portfolio"], "m": ["Personal Project", "Introduction to Photography", "Character Design", "Props Design", "Environment Design", "Introduction to Social Media", "Volume", "Mechanics of games", "Introduction to interaction", "Storytelling", "Storyboarding", "Creative Writing", "Marker Rendering", "Gesture Drawing", "Anatomy", "Style & Expression", "History of Arts", "French", "Visual Expression", "Perspective", "Illustration", "Creativity", "Colour", "Analytical Drawing", "Live Model Sketching", "Exterior Drawing"]}, {"k": "Lab 2", "t": "Applied Training", "h": ["Internship (2 months minimum)", "Workshops by invited international professionals", "Project weeks with assessment panels", "3-day print house internship"], "m": ["Graphic design", "Page layout", "Typography", "Web design", "Computer graphics", "Branding", "Photography", "Illustration", "Writing", "Motion design", "Storyboarding", "Graphic culture", "Human sciences", "International workshop", "Portfolio", "French"]}, {"k": "Lab 3", "t": "Applied Training", "h": ["Study trip to France or abroad", "Project weeks (cross-functional projects, teamwork)", "Workshops by invited international professionals"], "m": ["Internship", "3D", "Computer graphics", "Advertising", "Editorial design", "Motion design", "Digital design", "Packaging", "Copywriting", "Graphic design", "Art direction", "Human sciences", "Portfolio", "French"]}, {"k": "Lab 4", "t": "Professional Training", "h": ["Internship in India, France or abroad (4 months)", "Three main panel workshops", "Editorial design", "Major end-of-year project"], "m": ["Visual identity", "Brand strategy", "Packaging", "Editorial design", "Digital", "UI/UX", "Storytelling", "Semiotics", "Master class", "Grand project", "International workshop", "Internship", "Portfolio", "French"]}]}, "dp": {"form": "B.Des Digital Product Design", "hook": "Be it booking a cab, ordering food, or searching for a route via maps, humans now have access to all kinds of services right at their fingertips. How has it been possible? All through design!", "intro": ["Our 4-year programme in Digital Product Design teaches students to research the user experience and design a great user interface. We create a dynamic, challenging, and idea-driven environment that demands an innovative and entrepreneurial approach to the digital world.", "The combination of conceptual and technical training at an advanced level prepares our students to become functional UI/UX designers who create the best experience for users when they interact with the product, enabling them to make their own name in the creative industry."], "labs": [{"k": "Lab 1 · 25–28 hrs / week", "t": "Foundation", "m": ["Anatomy", "Style & Expression", "History of Arts", "French", "Visual Expression", "Perspective", "Illustration", "Creativity", "Colour", "Environment Design", "Volume", "Introduction to Social Media", "Mechanics of games", "Introduction to interaction", "Storytelling", "Storyboarding", "Creative Writing", "Gesture Drawing", "Introduction to Photography", "Character Design", "Props Design", "Analytical Drawing", "Live Model Sketching", "Exterior Drawing"]}, {"k": "Lab 2 · 24–27 hrs / week", "t": "Design in Context: Principles & Techniques", "h": ["1–2 months internship"], "m": ["Graphic design", "Page layout", "Typography", "Computer Graphics", "Branding", "Photography", "Illustration", "History of Design", "Contemporary Design Case Studies", "Writing", "Motion design introduction", "3D / Virtual Reality", "Graphic culture", "Human sciences", "French", "Research Methods", "Digital Design Tools I", "Typography on the Web", "Websites on CMS", "Strategic Innovation: Ideas to Pitches", "Hello World: Web Languages", "Digital Culture: Consumption & Addiction"]}, {"k": "Lab 3 · 23–26 hrs / week", "t": "Expanding Digital Explorations: Interfaces as a Medium", "m": ["Interface Ergonomics", "Prototyping with XD / Sketch / Figma", "Digital Design Systems", "Advanced prototyping with Framer", "3D visualisation and Printing", "Digital Art Direction", "Information Architecture", "Developing from Scratch, the basics", "Developing from Framework, Front-end", "The Product Pitch", "Emerging Tech (IoT, Virtual Reality, Arduino…)", "Copywriting for Digital", "Digital Product Project Management", "Back-end systems: forms, functions and databases"]}, {"k": "Lab 4 · Sem 2, 20 hrs / week", "t": "Innovating for Digital: Interfaces as Products", "h": ["Internship", "Start-up project"], "m": ["Tools in Project Management", "Advanced Programming: Gatsby, React, etc.", "Advanced Design Seminar (Humans and Choices)", "Marketing", "The Technical Web (SEO, SEA, Accessibility)", "Entrepreneurship", "Crafting the Pitch", "Digital Strategy", "Digital Narratives", "Micro-interactions & Movement"]}]}, "ga": {"form": "B.Des Game Art & Design", "intro": ["This 4-year programme has been curated to train in game art and design, right from the fundamentals to becoming an industry-ready professional. From the very beginning, students immerse themselves in the game development process, learning software and techniques while developing expertise in art and design.", "Our faculty is a team of industry leaders who provide valuable interactions with the professional world, and practical projects and assignments help students build a portfolio that establishes their presence in the gaming industry.", "The course opens up opportunities to become a landscape artist, technical artist, character artist, level artist or level designer, and to explore many other avenues in gaming. The programme and its curriculum were created in collaboration with Ubisoft, India."], "labs": [{"k": "Lab 1 · 2 semesters · 27 hrs / week · 60 ECTS", "t": "Foundation Year", "m": ["Personal Project", "Introduction to Photography", "Character Design", "Props Design", "Environment Design", "Introduction to Social Media", "Volume", "Mechanics of games", "Introduction to interaction", "Storytelling", "Storyboarding", "Creative Writing", "Rough", "Gesture Drawing", "Anatomy", "Style & Expression", "History of Arts", "French", "Visual Expression", "Perspective", "Illustration", "Creativity", "Colour", "Analytical Drawing", "Live Model Sketching", "Exterior Drawing"]}, {"k": "Lab 2 · 2 semesters · 20 hrs / week · 60 ECTS", "t": "Principles of Game Design", "h": ["1st internship: 1–2 months"], "m": ["General Knowledge", "Gaming Culture", "Game & Level Design", "2D Computer Graphics", "3D Computer Graphics", "Character Design", "Concept Art: Introduction", "Environment Design", "Storytelling", "Prototyping", "Game Characters", "Clay Sculpture", "Character Concept", "Environment Concept", "Perspective", "Composition"]}, {"k": "Lab 3 · 2 semesters · 25 hrs / week · 60 ECTS", "t": "Professional Training", "h": ["2nd internship: 4–6 months"], "m": ["Procedural Generation", "Pre-Production", "Production Project Management", "Mediums & Technologies", "Artificial Intelligence", "Storyboarding", "Rigging / Animation", "UI", "Art Direction"]}, {"k": "Lab 4 · 2 semesters · 20 hrs / week", "t": "The Incubator (The Design Studio)", "h": ["Create a hyper-casual game", "Create a mobile arcade game (min. 2 levels)", "Create an AAA game (min. 2 levels)"], "m": ["Project Management with JIRA", "Game Publishing", "Game Testing / Analytics", "Photogrammetry, Scans and Bridge", "Reference Collection", "Advanced Unreal Engine"]}], "extra": [{"tag": "About Ubisoft India", "c": "var(--sky)", "t": "Built with Ubisoft", "p": "Ubisoft Entertainment SA is a French video game publisher behind world-renowned brands including Assassin’s Creed, Just Dance, Tom Clancy’s, Rayman, Far Cry and Watch Dogs. École Intuit Lab has teamed up with Ubisoft so students develop the right expertise for the industry, through a unique curriculum and an internship at Ubisoft."}, {"tag": "Optional", "c": "var(--yellow)", "t": "4th year degree in the UK", "p": "Since launching the world’s first computer games degrees in 1997, Abertay University in Dundee has been the pioneer institution for the gaming sector and a globally recognised benchmark for excellence. Our students have the option to pursue their 4th year there."}]}, "adv": {"form": "M.Des Advertising, Design & Digital Communication", "intro": ["Our postgraduate programme in Advertising, Design and Digital Communication is the perfect gateway for creative minds to enter the world of professional design, with a curriculum carefully crafted to provide the most inspiring environment for young artists.", "Students delve into branding and design while learning the nuances of communication strategy. Design experimentation is at the core of the programme, with live assignments, workshops with industry veterans and a mandatory three-month internship.", "Graduates go on to contribute to leading global agencies, spearheading international campaigns as designers and strategists."], "mods": true, "labs": [{"k": "Module", "t": "Advertising", "m": ["Introduction and social role of advertising", "Creativity concept and campaign planning", "Art direction", "Copywriting", "Agency nuances"]}, {"k": "Module", "t": "Branding", "m": ["Creative concepts for brand platforms", "Branding and corporate identity", "Branding in consumer brands and retail design", "Typefaces and brand types"]}, {"k": "Module", "t": "Graphic Design", "m": ["Visual identity", "Packaging", "Computer graphics", "Motion graphics", "Creative thinking", "Editorial", "Infographics", "Typography"]}, {"k": "Module", "t": "Marketing", "m": ["Marketing and digital strategy", "Human science", "Semiology", "Consumer behaviour", "Creative thinking", "Editorial", "Infographics", "Typography"]}]}, "am": {"form": "B.Des Animation & Motion Design", "intro": ["A 4-year Bachelors programme for students who want to bring images to life, combining drawing, storytelling and digital tools with real-world projects and industry internships.", "Career paths include motion graphics, animation, 3D, VFX, UI animation, games, storyboard, character design, and social media and advertising animation."], "labs": [], "note": "The full lab-by-lab curriculum for this programme is shared by our admissions team. Send an enquiry and we’ll walk you through it."}};
+{const pd=$('#pd'),back=$('#pdBack'),body=$('#pdBody');let last=null,isOpen=false;
+ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const LABC=[B.coral,B.yellow,B.lime,B.mint];
+ const tl=gsap.timeline({paused:true}).set([pd,back],{visibility:'visible'})
+   .to(back,{opacity:1,duration:reduce?0:.35})
+   .to(pd,{x:0,xPercent:0,duration:reduce?0:.6,ease:'expo.out'},'<');
+ function open(a,from){const p=PROGS.find(x=>x.a===a),d=PD[a];if(!p||!d)return;last=from;
+   pd.style.setProperty('--pc',p.c);$('#pdBand').style.backgroundColor=p.c;$('#pdTag').innerHTML=p.tag;
+   let h=`<h3 id="pdT">${p.t}</h3>`;
+   if(d.hook)h+=`<p class="hook">${esc(d.hook)}</p>`;
+   h+=d.intro.map(x=>`<p>${esc(x)}</p>`).join('');
+   if(d.labs.length){h+=`<h4>${d.mods?'Curriculum modules':'4-year curriculum'}</h4>`;
+     h+=d.labs.map((l,i)=>`<div class="plab"><div class="plab-h" style="background-color:${LABC[i%4]}"><small>${esc(l.k)}</small><b>${esc(l.t)}</b>${l.h?`<ul>${l.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div><div class="plab-m">${l.m.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}
+   if(d.note)h+=`<h4>Curriculum</h4><div class="pd-note">${esc(d.note)}</div>`;
+   if(d.extra)h+=`<h4>Partners</h4><div class="pd-x2">${d.extra.map(e=>`<div class="pd-ex" style="background:${e.c}"><span class="tag">${esc(e.tag)}</span><b>${esc(e.t)}</b><p>${esc(e.p)}</p></div>`).join('')}</div>`;
+   h+=`<button class="pd-cta" type="button" data-cur="ENQUIRE"><span>Enquire about this programme</span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></button>`;
+   body.innerHTML=h;body.scrollTop=0;
+   body.querySelector('.pd-cta').addEventListener('click',()=>{close(false);const sel=$('#fProg');sel.value=d.form;sel.dispatchEvent(new Event('change',{bubbles:true}));scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#fName').focus({preventScroll:true}),700)});
+   isOpen=true;document.body.classList.add('pd-open');pd.setAttribute('aria-hidden','false');tl.timeScale(1).play();setTimeout(()=>$('#pdX').focus({preventScroll:true}),reduce?0:300);
+   if(!reduce)gsap.from(body.children,{y:24,opacity:0,stagger:.04,duration:.5,delay:.2,ease:'power3.out'})}
+ function close(ret=true){if(!isOpen)return;isOpen=false;document.body.classList.remove('pd-open');pd.setAttribute('aria-hidden','true');tl.timeScale(1.6).reverse();if(ret&&last)last.focus({preventScroll:true})}
+ $('#deck').addEventListener('click',e=>{const b=e.target.closest('.more');if(b){e.stopPropagation();open(b.dataset.a,b)}});
+ $('#pdX').addEventListener('click',()=>close());back.addEventListener('click',()=>close());
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close()});}
 // ticker
 const cityNames=['Kolkata','Mumbai','New Delhi','Bengaluru','Dubai','Paris','Marseille','São Paulo','Shanghai'];
 const tk=$('#ticker'),row=cityNames.map((c,i)=>`<span>${c}<b style="background:${PASTELS[i%PASTELS.length]}"></b></span>`).join('');tk.innerHTML=row+row+row;let tkX=0;
@@ -792,9 +1117,20 @@ $$('[data-wipe]').forEach(sec=>{
   if(reduce){w.remove();return;}
   once(sec,gsap.fromTo(w,{clipPath:'polygon(0% 0%,130% 0%,100% 100%,-30% 100%)'},{clipPath:'polygon(130% 0%,130% 0%,100% 100%,100% 100%)',duration:.75,ease:'power3.inOut',paused:true}),'0px 0px -8% 0px');
 });
-[['.cities',B.sand,'magnet'],['.apart',B.mint,'repel'],['.progs',B.sky,'trail'],['.curr',B.lavender,'column'],['.place-top',B.sky,'square'],['.marqs',B.lime,'tilt'],
+[['.tiu',B.sky,'spin'],['.cities',B.sand,'magnet'],['.apart',B.mint,'repel'],['.progs',B.sky,'trail'],['.curr',B.lavender,'column'],['.place-top',B.sky,'square'],['.marqs',B.lime,'tilt'],
  ['.fac-body',B.yellow,'cross'],['.testi',B.coral,'domino'],['.france .txt',B.mint,'hang'],['.adm',B.lavender,'paint'],['.foot .in',B.yellow,'rain']]
  .forEach(([s,bg,mode])=>new Field($(s),{bg,mode}));
+
+/* TIG & TIU: header and cards arrive once; cards lift on hover */
+if(!reduce){
+  const tt=gsap.timeline({paused:true})
+    .from('.tiu > .tag,.tiu h2,.tiu .lead',{y:36,opacity:0,stagger:.1,duration:.7,ease:'power3.out'})
+    .from('.tiu .hl .mark',{scaleX:0,duration:.6,ease:'power4.inOut'},'-=.3')
+    .from('.tcard',{y:60,opacity:0,stagger:.14,duration:.8,ease:'power3.out'},'-=.4')
+    .from('.tc-no',{yPercent:60,opacity:0,stagger:.14,duration:.6,ease:'back.out(2)'},'-=.6');
+  once('.tiu',tt);
+  $$('.tcard').forEach(c=>{c.addEventListener('pointerenter',()=>gsap.to(c,{y:-8,duration:.35,ease:'power3.out'}));c.addEventListener('pointerleave',()=>gsap.to(c,{y:0,duration:.6,ease:'elastic.out(1,.5)'}))});
+}
 
 /* =========================================================
    2. CITIES — departure-board flip, taxi run, 3D tiles that
@@ -877,7 +1213,7 @@ const PROGS=[
  {tag:'B.Des · 4 Years',t:'Animation &amp; Motion Design',d:'Career paths include motion graphics, animation, 3D, VFX, UI animation, games, storyboard, character design, and social media and advertising animation.',c:B.coral,a:'am'},
 ];
 $('#deck').innerHTML=PROGS.map((p,i)=>`<article class="card" style="z-index:${i+1}"><div><span class="tag ptag">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p></div>
-  <a class="more" href="#admissions" data-cur="LEARN">Learn More</a><div class="corner hatch" style="background-color:${p.c}">${PROG_ART[p.a]}</div></article>`).join('');
+  <button class="more" type="button" data-a="${p.a}" data-cur="LEARN">Learn More</button><div class="corner hatch" style="background-color:${p.c}">${PROG_ART[p.a]}</div></article>`).join('');
 const cards=$$('.card');
 cards.forEach(c=>c.querySelectorAll('.corner svg path,.corner svg polygon').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;p._L=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=reduce?0:L}));
 /* a looping deck: cards sit in a straight pile; the top card slides off and
@@ -929,7 +1265,7 @@ $('.progs').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')
 $('.progs').addEventListener('focusout',()=>{hoverP=false;runSync()});
 $('#pnext').addEventListener('click',()=>step(1));$('#pprev').addEventListener('click',()=>step(-1));
 segs.forEach((b,i)=>b.addEventListener('click',()=>{const c=deckOrder[0];if(i!==c)show(i,((i-c+N)%N)<=N/2?1:-1)}));
-cards.forEach(c=>{c.dataset.cur='NEXT';c.addEventListener('click',e=>{if(!e.target.closest('a'))step(1)})});
+cards.forEach(c=>{c.dataset.cur='NEXT';c.addEventListener('click',e=>{if(!e.target.closest('a,button'))step(1)})});
 swipe($('#deck'),()=>step(-1),()=>step(1));
 sync();startAuto();
 if(!reduce)once('.progs',gsap.to(cards[0].querySelectorAll('.corner svg *'),{strokeDashoffset:0,duration:1.2,stagger:.04,ease:'power2.out',paused:true}));
@@ -1014,7 +1350,7 @@ const FAC=[...FAC_KOL,['Shini Shreedharan','Creative Strategist','Educator. Winn
  ['Alok Gaikwad','Gaming Culture','15 years of experience. Senior Technical Artist at Ubisoft India Studios'],['Nikhil Malankar','Game Developer','Author, YouTuber']];
 const FCOL=[B.lime,B.sky,B.mint,B.coral,B.lavender,B.sand];
 const ini=n=>n.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('');
-$('#fgrid').innerHTML=FAC.map((f,i)=>`<div class="fcard" data-cur="FACULTY"><div class="ph${f[3]?' has-img':''}"><div class="pat hatch" style="background-color:${FCOL[i%6]}"></div><div class="mono">${ini(f[0])}</div>${f[3]?`<img class="portrait" alt="${f[0]}" loading="lazy" src="https://eilkolkata.com/images/${f[3]}.png" onerror="this.parentNode.classList.remove('has-img');this.remove()">`:''}
+$('#fgrid').innerHTML=FAC.map((f,i)=>`<div class="fcard" data-cur="FACULTY"><div class="ph${f[3]?' has-img':''}"><div class="pat hatch" style="background-color:${FCOL[i%6]}"></div><div class="mono">${ini(f[0])}</div>${f[3]?`<img class="portrait" alt="${f[0]}" loading="lazy" src="assets/img/${f[3]}.png" onerror="this.parentNode.classList.remove('has-img');this.remove()">`:''}
   <div class="mask"><div class="mono">${ini(f[0])}</div></div><span class="tag role">${f[1]}</span></div><h5>${f[0]}</h5><small>${f[2]}</small></div>`).join('');
 if(!reduce){
   once('.fac-body',gsap.timeline({paused:true}).to('.curtain.l',{xPercent:-101,duration:1,ease:'power3.inOut'},0).to('.curtain.r',{xPercent:101,duration:1,ease:'power3.inOut'},0)
@@ -1108,8 +1444,8 @@ $$('.ecard').forEach(c=>{c.addEventListener('pointerenter',()=>gsap.to(c,{y:-10,
    11. FOOTER
    ========================================================= */
 $('#kolTaxi').innerHTML=ICON.kolkata;
-const CAMPS=[['Mumbai','mumbai'],['New Delhi','delhi'],['Bengaluru','bengaluru'],['Dubai','dubai'],['Paris','paris'],['Marseille','marseille'],['São Paulo','saopaulo'],['Shanghai','shanghai']];
-$('#camps').innerHTML=CAMPS.map(([n,k])=>`<div class="camp" data-cur="${n.toUpperCase()}">${ICON[k]}<b>${n}</b></div>`).join('');
+const CAMPS=[["Mumbai", "mumbai", "DGP House, 4th Floor, 88C Old Prabhadevi Road, Prabhadevi, Mumbai 400025, India", "+91 98 1966 9774", "info.mumbai@ecinl.com", ""], ["New Delhi", "delhi", "39, Ring Road, Lajpat Nagar Part-3, Near Moolchand Hospital, New Delhi 110024, India", "+91 96 6774 1699", "info.newdelhi@ecinl.com", "JS Institute of Design"], ["Bengaluru", "bengaluru", "Building No. 8, Sony Signal, 80 Feet Road, Koramangala, Bengaluru 560034, India", "+91 81055 48800 / +91 81055 38800", "info.bengaluru@ecinl.com", "Seemore Education"], ["Dubai", "dubai", "901 Control Tower, Motor City, Dubai, UAE", "+971 58 588 9307", "info.dubai@ecinl.com", "Colors Art Institute"], ["Paris", "paris", "90 Rue de Javel, 75015 Paris, France", "+33 1 43 57 07 75", "info.paris@ecinl.com", ""], ["Marseille", "marseille", "56-58 rue de la Joliette, 13002 Marseille, France", "+33 4 42 27 43 15", "info.marseille@ecinl.com", ""], ["São Paulo", "saopaulo", "Rua Major Maragliano 191, Vila Mariana, Campus Fapcom, 04017-030 São Paulo, SP, Brasil", "+55 11 95957-5450", "info.saopaulo@ecinl.com", ""], ["Shanghai", "shanghai", "No. 155 Tanjiatang Rd, Minhang, Shanghai 200241, China", "+86 21 6125 0900", "info.shanghai@ecinl.com", ""]];
+$('#camps').innerHTML=CAMPS.map(([n,k,ad,ph,em,mb])=>`<div class="camp" data-cur="${n.toUpperCase()}">${ICON[k]}<b>${n}</b><span class="ad">${ad}</span><span class="ct">${ph.split(' / ').map(x=>`<a href="tel:${x.replace(/[^+\d]/g,'')}">${x}</a>`).join(' / ')}<br><a href="mailto:${em}">${em}</a></span>${mb?`<span class="mb">Managed by ${mb}</span>`:''}</div>`).join('');
 if(!reduce){
   once('#camps',gsap.from('.camp',{y:60,scale:.6,opacity:0,ease:'back.out(2.2)',stagger:.08,duration:.7,paused:true}));
   gsap.to('#kolTaxi svg',{x:10,duration:.9,repeat:-1,yoyo:true,ease:'sine.inOut'});

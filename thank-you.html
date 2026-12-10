@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank You | École Intuit Lab Kolkata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Brand tokens: same as index.html, taken only from the EIL brochure */
+:root{
+  --ink:#191A21; --white:#FFFFFF;
+  --lime:#DCE963; --yellow:#F9DC6E; --sand:#EFDA8B;
+  --sky:#A2CAE9; --mint:#ACE1BE; --mint-deep:#8FD1AC; --coral:#F06D77; --lavender:#9C88CB;
+  --serif:"Bodoni Moda", serif; --sans:"Montserrat", sans-serif;
+  --pad:clamp(16px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{background:var(--white);color:var(--ink);font-family:var(--sans)}
+body{overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.hatch{background-image:repeating-linear-gradient(-45deg,transparent 0 7px,var(--white) 7px 9px)}
+.tag{display:inline-block;background:var(--ink);color:var(--white);font:700 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);border-bottom:1px solid var(--ink);background:var(--white)}
+.nav img{height:40px;width:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--white);transition:background .25s,color .25s}
+.btn:hover,.btn:focus-visible{background:var(--lime);color:var(--ink)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime:hover,.btn.lime:focus-visible{background:var(--ink);color:var(--lime)}
+
+main{flex:1;display:grid;grid-template-columns:56px 1fr}
+.edge{background-color:var(--lime);border-right:1px solid var(--ink)}
+.wrap{padding:clamp(48px,9vh,110px) var(--pad) clamp(48px,8vh,90px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);align-items:center}
+
+h1{font:400 clamp(54px,8.6vw,150px)/.95 var(--serif);letter-spacing:-.02em;margin-top:22px}
+h1 .w{display:inline-block;position:relative}
+h1 .mark{position:absolute;left:-.05em;right:-.05em;bottom:.1em;height:.4em;background:var(--lime);z-index:-1;transform-origin:left}
+.lead{font:400 clamp(16px,1.35vw,20px)/1.6 var(--sans);max-width:600px;margin-top:26px}
+.lead b{font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+
+/* a nine-square block, like the campus grid in the brochure, that pops in */
+.seal{justify-self:center;width:min(100%,380px)}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid9 i{aspect-ratio:1;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 clamp(32px,4vw,52px)/1 var(--serif)}
+.seal p{margin-top:14px;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;text-align:center}
+
+.next{grid-column:1/-1;border-top:1px solid var(--ink);padding-top:36px}
+.next h2{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.chevs{display:flex;margin-top:20px}
+.chv{flex:1;min-height:150px;padding:22px 46px 22px 30px;margin-left:-14px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%);display:flex;flex-direction:column;gap:6px}
+.chv:first-child{margin-left:0;padding-left:22px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.chv .n{font:400 46px/1 var(--serif)}
+.chv b{font:700 14px/1.3 var(--sans)}
+.chv span{font:400 12px/1.4 var(--sans)}
+
+.contact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 40px;font:400 14px/1.6 var(--sans);padding:22px 24px;border:1px solid var(--ink);background:var(--yellow)}
+.contact b{font-weight:700}
+.contact .caps{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;flex-basis:100%}
+
+/* entrance */
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{0%{transform:scale(0) rotate(-12deg)}70%{transform:scale(1.08) rotate(2deg)}100%{transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.05em}
+h1 .ln > span{display:inline-block;animation:rise 1s cubic-bezier(.16,1,.3,1) both}
+h1 .ln:nth-child(2) > span{animation-delay:.12s}
+h1 .mark{animation:grow .7s .7s cubic-bezier(.7,0,.2,1) both}
+.anim{animation:up .8s cubic-bezier(.16,1,.3,1) both}
+.d1{animation-delay:.35s}.d2{animation-delay:.5s}.d3{animation-delay:.65s}.d4{animation-delay:.8s}
+.grid9 i{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}
+.chv{animation:slide .6s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important}}
+
+@media (max-width:900px){
+  main{grid-template-columns:16px 1fr}
+  .wrap{grid-template-columns:1fr}
+  .seal{justify-self:start;width:min(100%,280px)}
+  .chevs{flex-direction:column;gap:6px}
+  .chv,.chv:first-child{clip-path:none;margin:0;min-height:0;padding:18px 20px}
+}
+@media (max-width:560px){
+  .nav img{height:30px}
+  .nav .btn{padding:11px 12px;font-size:11px}
+  .acts .btn{flex:1 1 100%;justify-content:center}
+  .chv .n{font-size:36px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a href="index.html" aria-label="École Intuit Lab Kolkata, home"><img src="assets/img/logo-eikolkata-dark.png" alt="École Intuit Lab Kolkata in partnership with Techno India University" width="509" height="91"></a>
+  <a class="btn" href="index.html">Back to home</a>
+</header>
+
+<main>
+  <div class="edge hatch"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag anim">Enquiry received</span>
+      <h1><span class="ln"><span>Merci<span id="who"></span>.</span></span><span class="ln"><span><span class="w">Thank you<i class="mark"></i></span></span></span></h1>
+      <p class="lead anim d2" id="msg">Your enquiry has reached the admissions team at École Intuit Lab Kolkata. We'll get in touch with you shortly on the number and email you shared.</p>
+      <div class="acts anim d3">
+        <a class="btn lime" href="index.html#programmes">Explore programmes</a>
+        <a class="btn" href="index.html">Back to home</a>
+      </div>
+    </div>
+
+    <div class="seal" aria-hidden="true">
+      <div class="grid9" id="grid9"></div>
+      <p>Where designers are nurtured</p>
+    </div>
+
+    <section class="next anim d4" aria-labelledby="nextT">
+      <h2 id="nextT">What happens next</h2>
+      <div class="chevs">
+        <div class="chv" style="background:var(--coral);animation-delay:.9s"><span class="n">1</span><b>Fill the online application</b><span>Upload your transcripts and address proof</span></div>
+        <div class="chv" style="background:var(--yellow);animation-delay:1s"><span class="n">2</span><b>Pay the application fee</b></div>
+        <div class="chv" style="background:var(--lime);animation-delay:1.1s"><span class="n">3</span><b>Take the creative aptitude test</b></div>
+        <div class="chv" style="background:var(--mint-deep);animation-delay:1.2s"><span class="n">4</span><b>Interview at our campus</b><span>Carry your portfolio*</span></div>
+      </div>
+      <p style="margin-top:12px;font:400 12px var(--sans)">*Required for students transferring to Lab 2+</p>
+    </section>
+
+    <div class="contact anim d4">
+      <span class="caps">Questions? Talk to us</span>
+      <span>J1, 15, Saltlake Electronics Complex, EP Block, Kolkata 700091</span>
+      <span><b>+91 75 9604 0603</b></span>
+      <span><b>admissions@ecole-intuit-lab.com</b></span>
+    </div>
+  </div>
+</main>
+
+<script>
+// personalise with the first name and programme saved by the form (kept in this tab only)
+try{const d=JSON.parse(sessionStorage.getItem('eilEnquiry')||'null');
+  if(d&&d.name){document.getElementById('who').textContent=', '+d.name.slice(0,40)}
+  if(d&&d.programme&&d.programme!=='Not sure yet'){const m=document.getElementById('msg');
+    m.textContent='';m.append('Your enquiry for ');const b=document.createElement('b');b.textContent=d.programme;m.append(b,' has reached the admissions team at École Intuit Lab Kolkata. We’ll get in touch with you shortly on the number and email you shared.')}
+}catch(_){}
+// the nine squares: brochure colours, one carries the EIL "é"
+const C=['#A2CAE9','#DCE963','#F06D77','#ACE1BE','#191A21','#F9DC6E','#EFDA8B','#9C88CB','#8FD1AC'];
+document.getElementById('grid9').innerHTML=C.map((c,i)=>`<i class="${i%2?'hatch':''}" style="background-color:${c};animation-delay:${.4+i*.07}s;${i===4?'color:#FFFFFF':''}">${i===4?'é':''}</i>`).join('');
+</script>
+</body>
+</html>
