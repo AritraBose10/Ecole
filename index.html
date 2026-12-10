@@ -629,7 +629,7 @@ body.story-open{overflow:hidden}
 
 <header class="nav">
   <a class="logo" href="#top" data-cur="HOME">
-    <img class="logo-img" src="assets/img/logo-eikolkata-dark.png" alt="École Intuit Lab Kolkata in partnership with Techno India University" width="509" height="91">
+    <img class="logo-img" src="assets/img/logo-eikolkata-dark.png" alt="École Intuit Lab Kolkata in partnership with School of the Future" width="509" height="91">
   </a>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-cur="MENU"><i></i><i></i><i></i></button>
 </header>
@@ -925,7 +925,7 @@ body.story-open{overflow:hidden}
     <div class="foot-bot">
       <span class="site">ecole-intuit-lab.co.in</span>
       <span class="socials"><a href="#" data-cur="OPEN">Facebook</a><a href="#" data-cur="OPEN">Instagram</a><a href="#" data-cur="OPEN">LinkedIn</a><a href="#" data-cur="OPEN">YouTube</a></span>
-      <img class="logo-img foot-logo" src="assets/img/logo-eikolkata-dark.png" alt="École Intuit Lab Kolkata in partnership with Techno India University" width="509" height="91">
+      <img class="logo-img foot-logo" src="assets/img/logo-eikolkata-dark.png" alt="École Intuit Lab Kolkata in partnership with School of the Future" width="509" height="91">
     </div>
   </div>
 </footer>
@@ -1001,7 +1001,7 @@ addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY});
 const fields=[];
 class Field{
   constructor(host,o){
-    this.h=host;this.o=Object.assign({mode:'swirl',gap:22,len:7,R:100,line:B.white,hot:B.ink,lw:1.6,dpr:1,pastel:false,ripple:false,lenMul:()=>1,skip:()=>false},o);
+    this.h=host;this.o=Object.assign({mode:'swirl',gap:22,len:7,R:60,line:B.white,hot:B.ink,lw:1.6,dpr:1,pastel:false,ripple:false,lenMul:()=>1,skip:()=>false},o);
     host.classList.add('fhost');host.style.backgroundColor=this.o.bg;
     const c=this.c=document.createElement('canvas');c.className='fld';c.setAttribute('aria-hidden','true');host.prepend(c);
     this.x=c.getContext('2d');this.vis=false;this.rip=[];this.trail=[];this.lp=null;this.size();
@@ -1062,7 +1062,7 @@ class Field{
    ========================================================= */
 const hero=$('#hero');
 let introField=reduce?1:0;if(!reduce)gsap.to({},{duration:1.6,delay:.2,onUpdate(){introField=this.progress()}});
-new Field(hero,{mode:'swirl',ripple:true,bg:B.white,line:B.sand,pastel:true,gap:30,len:5,lw:2,dpr:Math.min(devicePixelRatio||1,2),R:110,lenMul:()=>introField});
+new Field(hero,{mode:'swirl',ripple:true,bg:B.white,line:B.sand,pastel:true,gap:30,len:5,lw:2,dpr:Math.min(devicePixelRatio||1,2),R:70,lenMul:()=>introField});
 // headline split
 $$('h1 .w').forEach(w=>{const m=w.querySelector('.mark'),t=w.firstChild.textContent;w.firstChild.remove();[...t].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;w.insertBefore(s,m)})});
 const chars=$$('h1 .ch'),marks=$$('h1 .mark');
