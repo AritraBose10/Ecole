@@ -1082,7 +1082,7 @@ chars.forEach(c=>c.addEventListener('pointerenter',()=>gsap.fromTo(c,{y:0},{y:-1
    ENQUIRY_ENDPOINT: the Google Apps Script web app URL (ends in /exec).
    Setup steps are in tools/sheet-enquiries.gs. While it is empty, the form
    still validates and opens the thank-you page but nothing is saved. */
-const ENQUIRY_ENDPOINT='';
+const ENQUIRY_ENDPOINT='https://script.google.com/macros/s/AKfycbyC3n3b_KKiSUeG0WHIxZyRgYsPGPs1fiEMQ-HpCd5aq1ZqCOJuOvpSJypQLXplewM/exec';
 {const enq=$('#enq'),btn=enq.querySelector('.fsub'),status=enq.querySelector('.fstatus');
  const rules={name:v=>v.trim().length>=2||'Please enter your full name',
    email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Please enter a valid email',
