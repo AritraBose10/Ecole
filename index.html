@@ -1103,7 +1103,7 @@ const ENQUIRY_ENDPOINT='';
    try{if(ENQUIRY_ENDPOINT){await fetch(ENQUIRY_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})}}
    catch(err){btn.disabled=false;btn.querySelector('span').textContent='Enquire Now';status.textContent='Something went wrong. Please try again, or write to admissions@ecole-intuit-lab.com.';return}
    try{sessionStorage.setItem('eilEnquiry',JSON.stringify({name:data.name.trim().split(/\s+/)[0],programme:data.programme}))}catch(_){}
-   location.href='thank-you.html';});}
+   location.href='/thank-you';});}
 /* hamburger menu: drops down from the nav, links rise in one by one */
 {const burger=$('#burger'),menu=$('#menu'),nav=$('.nav');let open=false;
  const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setH();addEventListener('resize',setH);
