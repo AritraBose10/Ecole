@@ -661,7 +661,7 @@ body.story-open{overflow:hidden}
       <span class="line"><span class="w">Of</span> <span class="w">Design<i class="mark" style="background:var(--coral)"></i></span></span>
       <span class="line"><span class="w">Is</span> <span class="w">Here.<i class="mark" style="background:var(--sky)"></i></span></span>
     </h1>
-    <p class="hero-sub"><i></i>In partnership with Techno India University</p>
+    <p class="hero-sub"><i></i>In partnership with School of the Future</p>
   </div>
   <form class="enq" id="enq" novalidate aria-labelledby="enqT">
     <div class="enq-band hatch"><span class="tag">Admissions Open</span><span class="enq-dots" aria-hidden="true"><i style="background:var(--coral)"></i><i style="background:var(--yellow)"></i><i style="background:var(--sky)"></i><i style="background:var(--mint)"></i></span></div>
@@ -918,7 +918,7 @@ body.story-open{overflow:hidden}
         <h4>Kolkata</h4>
         <p>J1, 15, Saltlake Electronics Complex,<br>EP Block, Kolkata 700091, India</p>
         <p style="margin-top:12px">+91 75 9604 0603<br><b>info.kolkata@ecinl.com</b></p>
-        <p style="margin-top:12px">In partnership with Techno India University</p>
+        <p style="margin-top:12px">In partnership with School of the Future</p>
       </div>
       <div><div class="caps" style="font-size:13px;margin-bottom:16px">Our Global Campuses</div><div class="camps" id="camps"></div></div>
     </div>
@@ -1001,7 +1001,7 @@ addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY});
 const fields=[];
 class Field{
   constructor(host,o){
-    this.h=host;this.o=Object.assign({mode:'swirl',gap:22,len:7,R:170,line:B.white,hot:B.ink,lw:1.6,dpr:1,pastel:false,ripple:false,lenMul:()=>1,skip:()=>false},o);
+    this.h=host;this.o=Object.assign({mode:'swirl',gap:22,len:7,R:100,line:B.white,hot:B.ink,lw:1.6,dpr:1,pastel:false,ripple:false,lenMul:()=>1,skip:()=>false},o);
     host.classList.add('fhost');host.style.backgroundColor=this.o.bg;
     const c=this.c=document.createElement('canvas');c.className='fld';c.setAttribute('aria-hidden','true');host.prepend(c);
     this.x=c.getContext('2d');this.vis=false;this.rip=[];this.trail=[];this.lp=null;this.size();
@@ -1062,7 +1062,7 @@ class Field{
    ========================================================= */
 const hero=$('#hero');
 let introField=reduce?1:0;if(!reduce)gsap.to({},{duration:1.6,delay:.2,onUpdate(){introField=this.progress()}});
-new Field(hero,{mode:'swirl',ripple:true,bg:B.white,line:B.sand,pastel:true,gap:30,len:5,lw:2,dpr:Math.min(devicePixelRatio||1,2),R:190,lenMul:()=>introField});
+new Field(hero,{mode:'swirl',ripple:true,bg:B.white,line:B.sand,pastel:true,gap:30,len:5,lw:2,dpr:Math.min(devicePixelRatio||1,2),R:110,lenMul:()=>introField});
 // headline split
 $$('h1 .w').forEach(w=>{const m=w.querySelector('.mark'),t=w.firstChild.textContent;w.firstChild.remove();[...t].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;w.insertBefore(s,m)})});
 const chars=$$('h1 .ch'),marks=$$('h1 .mark');
