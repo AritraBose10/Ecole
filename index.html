@@ -648,6 +648,7 @@ body.pd-open{overflow:hidden}
         <option>Transfer student</option>
       </select><span class="ferr" role="alert"></span></div>
       <label class="fchk"><input type="checkbox" name="consent" required><span>I agree to be contacted by École Intuit Lab Kolkata about admissions.</span><span class="ferr" role="alert"></span></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="fsub" type="submit" data-cur="SEND"><span>Enquire Now</span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></button>
       <p class="fstatus" role="status"></p>
     </div>
@@ -1020,9 +1021,11 @@ if(!reduce){gsap.timeline({delay:.15})
   .from('.enq',{y:40,opacity:0,duration:.8,ease:'expo.out'},'<.1');}
 chars.forEach(c=>c.addEventListener('pointerenter',()=>gsap.fromTo(c,{y:0},{y:-18,duration:.25,ease:'power2.out',yoyo:true,repeat:1})));
 
-/* enquiry form: checks each field in place, then opens the thank-you page.
-   ENQUIRY_ENDPOINT: set this to the URL of your form backend (CRM, Google
-   Apps Script, Formspree…) and every enquiry is POSTed there as JSON first. */
+/* enquiry form: checks each field in place, sends the enquiry to the Google
+   Sheet, then opens the thank-you page.
+   ENQUIRY_ENDPOINT: the Google Apps Script web app URL (ends in /exec).
+   Setup steps are in tools/sheet-enquiries.gs. While it is empty, the form
+   still validates and opens the thank-you page but nothing is saved. */
 const ENQUIRY_ENDPOINT='';
 {const enq=$('#enq'),btn=enq.querySelector('.fsub'),status=enq.querySelector('.fstatus');
  const rules={name:v=>v.trim().length>=2||'Please enter your full name',
@@ -1030,7 +1033,7 @@ const ENQUIRY_ENDPOINT='';
    phone:v=>/^[6-9]\d{9}$/.test(v)||'Enter a valid 10-digit mobile number',
    programme:v=>!!v||'Please choose a programme',level:v=>!!v||'Please choose one',
    consent:(v,el)=>el.checked||'Please tick this box to continue'};
- const fields=[...enq.querySelectorAll('[name]')];
+ const fields=[...enq.querySelectorAll('[name]')].filter(el=>rules[el.name]);
  function check(el){const res=rules[el.name](el.value,el),g=el.closest('.fgrp,.fchk');g.classList.toggle('bad',res!==true);g.querySelector('.ferr').textContent=res===true?'':res;el.setAttribute('aria-invalid',res!==true);return res===true}
  fields.forEach(el=>{
    el.addEventListener('blur',()=>{if(el.value&&el.type!=='checkbox')check(el)});
@@ -1039,9 +1042,9 @@ const ENQUIRY_ENDPOINT='';
  enq.addEventListener('submit',async e=>{e.preventDefault();status.textContent='';
    const ok=fields.map(check).every(Boolean);
    if(!ok){enq.querySelector('.bad [name]').focus();if(!reduce)gsap.fromTo(enq,{x:-10},{x:0,duration:.6,ease:'elastic.out(1,.3)'});return}
-   const data=Object.fromEntries(new FormData(enq));data.phone='+91'+data.phone;data.consent=true;data.source='eil-kolkata-website';data.submittedAt=new Date().toISOString();
+   const data=Object.fromEntries(new FormData(enq));data.phone='+91'+data.phone;data.consent=true;data.source='eil-kolkata-website';data.page=location.href.split('#')[0];data.submittedAt=new Date().toISOString();
    btn.disabled=true;btn.querySelector('span').textContent='Sending…';
-   try{if(ENQUIRY_ENDPOINT){const r=await fetch(ENQUIRY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw new Error(r.status)}}
+   try{if(ENQUIRY_ENDPOINT){await fetch(ENQUIRY_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})}}
    catch(err){btn.disabled=false;btn.querySelector('span').textContent='Enquire Now';status.textContent='Something went wrong. Please try again, or write to admissions@ecole-intuit-lab.com.';return}
    try{sessionStorage.setItem('eilEnquiry',JSON.stringify({name:data.name.trim().split(/\s+/)[0],programme:data.programme}))}catch(_){}
    location.href='thank-you.html';});}
