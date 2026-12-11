@@ -1103,7 +1103,7 @@ const ENQUIRY_ENDPOINT='https://script.google.com/macros/s/AKfycbyC3n3b_KKiSUeG0
 /* RECAPTCHA_SITE_KEY: the reCAPTCHA v3 *site* key (public). The secret key never
    goes in this file: it lives in the Apps Script's Script Properties.
    While this is empty, reCAPTCHA is off and the form works as before. */
-const RECAPTCHA_SITE_KEY='';
+const RECAPTCHA_SITE_KEY='6LejP0UuAAAAALlTCFMQSjW7RLN_AzLa_u4c6VYF';
 const captcha=(()=>{if(!RECAPTCHA_SITE_KEY)return null;
  let loaded;const load=()=>loaded||(loaded=new Promise((res,rej)=>{const sc=document.createElement('script');
    sc.src='https://www.google.com/recaptcha/api.js?render='+encodeURIComponent(RECAPTCHA_SITE_KEY);sc.async=true;
