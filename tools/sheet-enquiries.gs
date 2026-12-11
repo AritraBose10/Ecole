@@ -9,12 +9,20 @@
  *     Click Deploy and allow the permissions it asks for.
  *  4. Copy the Web app URL (ends in /exec) and set it as ENQUIRY_ENDPOINT in index.html.
  *
+ * reCAPTCHA (optional, recommended):
+ *  5. Project Settings (gear icon) > Script Properties > Add script property
+ *       Property: RECAPTCHA_SECRET      Value: your reCAPTCHA v3 *secret* key
+ *     Then publish a new version (see below). Google will ask for permission to
+ *     "connect to an external service": that is the call to Google's reCAPTCHA check.
+ *     While RECAPTCHA_SECRET is not set, submissions are saved without the check.
+ *
  * Each enquiry becomes one row on the "Enquiries" tab. The header row is created
  * automatically on the first submission. If you edit this script later, use
  * Deploy > Manage deployments > Edit > Version: New version, so the URL stays the same.
  */
 const SHEET_NAME = 'Enquiries';
-const HEADERS = ['Submitted at', 'Name', 'Email', 'Mobile', 'Programme', 'Applying as', 'Consent', 'Source', 'Page'];
+const HEADERS = ['Submitted at', 'Name', 'Email', 'Mobile', 'Programme', 'Applying as', 'Consent', 'Source', 'Page', 'reCAPTCHA score'];
+const MIN_SCORE = 0.5; // 0.0 = almost certainly a bot, 1.0 = almost certainly a person
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -25,12 +33,26 @@ function doPost(e) {
     // ignore empty or bot submissions (the honeypot field is hidden from people)
     if (d.website || !d.name || !d.email || !d.phone) return json({ ok: false });
 
+    // reCAPTCHA v3: ask Google whether this looks like a real person
+    let score = '';
+    const secret = PropertiesService.getScriptProperties().getProperty('RECAPTCHA_SECRET');
+    if (secret) {
+      if (!d.token) return json({ ok: false, error: 'captcha' });
+      const r = JSON.parse(UrlFetchApp.fetch('https://www.google.com/recaptcha/api/siteverify', {
+        method: 'post', payload: { secret: secret, response: String(d.token) }, muteHttpExceptions: true
+      }).getContentText());
+      if (!r.success || r.action !== 'enquiry' || r.score < MIN_SCORE) return json({ ok: false, error: 'captcha' });
+      score = r.score;
+    }
+
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) {
       sh.appendRow(HEADERS);
       sh.setFrozenRows(1);
       sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    } else if (sh.getRange(1, HEADERS.length).getValue() === '') {
+      sh.getRange(1, HEADERS.length).setValue(HEADERS[HEADERS.length - 1]).setFontWeight('bold');
     }
 
     sh.appendRow([
@@ -38,7 +60,8 @@ function doPost(e) {
       clean(d.name), clean(d.email), clean(d.phone),
       clean(d.programme), clean(d.level),
       d.consent ? 'Yes' : 'No',
-      clean(d.source), clean(d.page)
+      clean(d.source), clean(d.page),
+      score
     ]);
     return json({ ok: true });
   } catch (err) {

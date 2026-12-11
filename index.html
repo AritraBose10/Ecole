@@ -135,6 +135,9 @@ select.fin{padding-right:40px;cursor:pointer;background-image:url("data:image/sv
 .fstatus{margin-top:10px;font:400 12px/1.45 var(--sans)}
 .fstatus:empty{display:none}
 .fnote{margin-top:10px;font:400 11px/1.4 var(--sans)}
+.frc{margin-top:12px;color:var(--ink)}
+.frc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.grecaptcha-badge{visibility:hidden}
 .hero-kicker{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
 h1{font:400 clamp(50px,7.6vw,152px)/.92 var(--serif);letter-spacing:-.02em;pointer-events:auto}
 h1 .line{display:block;overflow:hidden;padding-bottom:.3em;margin-bottom:-.24em}
@@ -705,6 +708,7 @@ body.story-open{overflow:hidden}
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="fsub" type="submit" data-cur="SEND"><span>Enquire Now</span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></button>
       <p class="fstatus" role="status"></p>
+      <p class="fnote frc" hidden>This form is protected by reCAPTCHA. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
     </div>
   </form>
  </div>
@@ -1096,6 +1100,20 @@ chars.forEach(c=>c.addEventListener('pointerenter',()=>gsap.fromTo(c,{y:0},{y:-1
    Setup steps are in tools/sheet-enquiries.gs. While it is empty, the form
    still validates and opens the thank-you page but nothing is saved. */
 const ENQUIRY_ENDPOINT='https://script.google.com/macros/s/AKfycbyC3n3b_KKiSUeG0WHIxZyRgYsPGPs1fiEMQ-HpCd5aq1ZqCOJuOvpSJypQLXplewM/exec';
+/* RECAPTCHA_SITE_KEY: the reCAPTCHA v3 *site* key (public). The secret key never
+   goes in this file: it lives in the Apps Script's Script Properties.
+   While this is empty, reCAPTCHA is off and the form works as before. */
+const RECAPTCHA_SITE_KEY='';
+const captcha=(()=>{if(!RECAPTCHA_SITE_KEY)return null;
+ let loaded;const load=()=>loaded||(loaded=new Promise((res,rej)=>{const sc=document.createElement('script');
+   sc.src='https://www.google.com/recaptcha/api.js?render='+encodeURIComponent(RECAPTCHA_SITE_KEY);sc.async=true;
+   sc.onload=()=>grecaptcha.ready(res);sc.onerror=rej;document.head.appendChild(sc)}));
+ document.querySelector('.frc').hidden=false;
+ // load once the page has settled, or as soon as someone starts filling the form
+ addEventListener('load',()=>setTimeout(()=>load().catch(()=>{}),1500));
+ document.getElementById('enq').addEventListener('focusin',()=>load().catch(()=>{}),{once:true});
+ return {token:()=>Promise.race([load().then(()=>grecaptcha.execute(RECAPTCHA_SITE_KEY,{action:'enquiry'})),
+   new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])};})();
 {const enq=$('#enq'),btn=enq.querySelector('.fsub'),status=enq.querySelector('.fstatus');
  const rules={name:v=>v.trim().length>=2||'Please enter your full name',
    email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Please enter a valid email',
@@ -1113,6 +1131,7 @@ const ENQUIRY_ENDPOINT='https://script.google.com/macros/s/AKfycbyC3n3b_KKiSUeG0
    if(!ok){enq.querySelector('.bad [name]').focus();if(!reduce)gsap.fromTo(enq,{x:-10},{x:0,duration:.6,ease:'elastic.out(1,.3)'});return}
    const data=Object.fromEntries(new FormData(enq));data.phone='+91'+data.phone;data.consent=true;data.source='eil-kolkata-website';data.page=location.href.split('#')[0];data.submittedAt=new Date().toISOString();
    btn.disabled=true;btn.querySelector('span').textContent='Sending…';
+   if(captcha){try{data.token=await captcha.token()}catch(err){btn.disabled=false;btn.querySelector('span').textContent='Enquire Now';status.textContent='We couldn\u2019t confirm you\u2019re not a robot. Please check your connection and try again, or write to admissions@ecole-intuit-lab.com.';return}}
    try{if(ENQUIRY_ENDPOINT){await fetch(ENQUIRY_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})}}
    catch(err){btn.disabled=false;btn.querySelector('span').textContent='Enquire Now';status.textContent='Something went wrong. Please try again, or write to admissions@ecole-intuit-lab.com.';return}
    try{sessionStorage.setItem('eilEnquiry',JSON.stringify({name:data.name.trim().split(/\s+/)[0],programme:data.programme}))}catch(_){}
