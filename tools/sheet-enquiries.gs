@@ -12,8 +12,9 @@
  * reCAPTCHA (optional, recommended):
  *  5. Project Settings (gear icon) > Script Properties > Add script property
  *       Property: RECAPTCHA_SECRET      Value: your reCAPTCHA v3 *secret* key
- *     Then publish a new version (see below). Google will ask for permission to
- *     "connect to an external service": that is the call to Google's reCAPTCHA check.
+ *  6. Choose "authorize" in the function menu at the top of the editor and click Run.
+ *     Allow the permission it asks for ("connect to an external service": that is
+ *     the call to Google's reCAPTCHA check). Then publish a new version (see below).
  *     While RECAPTCHA_SECRET is not set, submissions are saved without the check.
  *
  * Each enquiry becomes one row on the "Enquiries" tab. The header row is created
@@ -38,11 +39,20 @@ function doPost(e) {
     const secret = PropertiesService.getScriptProperties().getProperty('RECAPTCHA_SECRET');
     if (secret) {
       if (!d.token) return json({ ok: false, error: 'captcha' });
-      const r = JSON.parse(UrlFetchApp.fetch('https://www.google.com/recaptcha/api/siteverify', {
-        method: 'post', payload: { secret: secret, response: String(d.token) }, muteHttpExceptions: true
-      }).getContentText());
-      if (!r.success || r.action !== 'enquiry' || r.score < MIN_SCORE) return json({ ok: false, error: 'captcha' });
-      score = r.score;
+      let r = null;
+      try {
+        r = JSON.parse(UrlFetchApp.fetch('https://www.google.com/recaptcha/api/siteverify', {
+          method: 'post', payload: { secret: secret, response: String(d.token) }, muteHttpExceptions: true
+        }).getContentText());
+      } catch (err) {
+        // the check itself could not run (Google down, permission missing): keep the
+        // enquiry rather than lose a real person, and flag the row so it can be reviewed
+        score = 'not checked';
+      }
+      if (r) {
+        if (!r.success || r.action !== 'enquiry' || r.score < MIN_SCORE) return json({ ok: false, error: 'captcha' });
+        score = r.score;
+      }
     }
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -69,6 +79,12 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Run this once from the editor (pick "authorize" in the function menu, then Run)
+// to give the script permission to reach Google's reCAPTCHA check.
+function authorize() {
+  UrlFetchApp.fetch('https://www.google.com/recaptcha/api/siteverify', { method: 'post', muteHttpExceptions: true });
 }
 
 // keep cells short and stop text being read as a spreadsheet formula
